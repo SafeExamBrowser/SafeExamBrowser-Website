@@ -20,7 +20,6 @@
     <meta name="theme-color" content="#ffffff">
 
 <!-- InstanceBeginEditable name="head" -->
-        <link href="../SpryAssets/SpryCollapsiblePanel.css" rel="stylesheet" type="text/css" />
         <!-- InstanceEndEditable -->
 
 <!-- InstanceBeginEditable name="doctitle" -->
@@ -188,7 +187,7 @@
     <div class="container bs-docs-container">
 
 	  <!-- InstanceBeginEditable name="MainContent" -->
-            
+
       <!-- Page Heading/Breadcrumbs -->
       <div class="row">
         <div class="col-lg-12">
@@ -198,18 +197,21 @@
             </li>
             <li class="active">Deutsch
             </li>
+            <li><a href="http://safeexambrowser.org/presentations/HowTo_SEB2.0.pdf" target="_blank">SEB 2.x How To (Englisch)</a>
+            </li>
+            <li><a href="win_usermanual_v2.4.1_en.html">SEB 2.4.1 (Englisch)</a></li>
           </ol>
-    
+
         </div>
       </div>
-      <!-- /.row --> 
-      
+      <!-- /.row -->
+
       <!-- Content Row -->
-      <div class="row"> 
-        
+      <div class="row">
+
         <!-- Sidebar Column -->
         <div class="col-md-3">
-          <div class="list-group">
+          <div class="list-group hidden-print hidden-xs hidden-sm">
             <a href="../news_de.html" class="list-group-item">News</a>
             <a href="../about_overview_de.html" class="list-group-item">Über SEB</a>
             <a href="../alliance/members.html" class="list-group-item">Allianz</a>
@@ -220,390 +222,867 @@
             <a href="../ios/ios_usermanual_en.html" class="list-group-item">Dokumentation iOS</a>
             <a href="../support_de.html" class="list-group-item">Support</a>
           </div>
+
+          <!-- Sidebar Contents Table -->
+          <nav class="bs-docs-sidebar">
+            <ul class="nav bs-docs-sidenav">
+              <h5>Inhalt</h5>
+              <li> <a href="#introduction">Einführung</a> </li>
+              <li> <a href="#features">Funktionen</a> </li>
+              <li> <a href="#LMS">SEB mit unterstützten LMS verwenden</a>
+                <ul class="nav">
+                  <li><a href="#moodle">SEB mit Moodle verwenden</a></li>
+                  <li><a href="#ILIAS">SEB mit ILIAS verwenden</a></li>
+                  <li><a href="#OpenOlat">SEB mit OpenOlat verwenden</a></li>
+                </ul>
+              </li>
+              <li> <a href="#download">Download/Installation</a> </li>
+              <li> <a href="#starting">Starten und Beenden</a> </li>
+
+              <li> <a href="#configuration">Konfiguration</a>
+                <ul class="nav">
+                  <li><a href="#GeneralPane">Reiter General</a></li>
+                  <li><a href="#ConfigFilePane">Reiter Config File</a></li>
+                  <li><a href="#AppearancePane">Reiter User Interface</a></li>
+                  <li><a href="#BrowserPane">Reiter Browser</a></li>
+                  <li><a href="#DownUploadsPane">Reiter Down/Uploads</a></li>
+                  <li><a href="#ExamPane">Reiter Exam</a></li>
+
+                  <li><a href="#ApplicationsPane">Reiter Applications</a>
+                    <ul class="nav">
+                      <li><a href="#PermittedProcessesSection">&nbsp;&nbsp;&nbsp;Abschnitt Permitted Processes</a></li>
+                      <li><a href="#ProhibitedProcessesSection">&nbsp;&nbsp;&nbsp;Abschnitt Prohibited Processes</a></li>
+                    </ul>
+                  </li>
+
+                  <li><a href="#AdditionalResources">Reiter Additional Resources</a></li>
+                  <li><a href="#NetworkPane">Reiter Network</a>
+                    <ul class="nav">
+                      <li><a href="#NetworkPaneFilterSection">&nbsp;&nbsp;&nbsp;Abschnitt Filter</a></li>
+                      <li><a href="#NetworkPaneCertificatesSection">&nbsp;&nbsp;&nbsp;Abschnitt Certificates</a></li>
+                      <li><a href="#NetworkPaneProxiesSection">&nbsp;&nbsp;&nbsp;Abschnitt Proxies</a></li>
+                    </ul>
+                  </li>
+
+                  <li><a href="#SecurityPane">Reiter Security</a></li>
+                  <li><a href="#RegistryPane">Reiter Registry</a></li>
+                  <li><a href="#HookedKeysPane">Reiter Hooked Keys</a></li>
+                </ul>
+              </li>
+
+              <li><a href="#operating_system">Betriebssystem</a></li>
+              <li><a href="#license">Lizenz</a></li>
+            </ul>
+            <a class="back-to-top hidden-print hidden-xs hidden-sm" href=#top> Nach oben </a>
+          </nav>
+
         </div>
-        
+        <!-- /Left Sidebar Column -->
+
         <!-- Content Column -->
-        <div class="col-md-9">
-        
+        <div class="col-md-9" role="main">
+
+        <!-- Document Section -->
+        <div class="bs-docs-section">
+
           <!-- Content -->
           <h2></h2>
-    
-          <p><a href="win_usermanual_en.html"><strong>Benutzerhandbuch für  Safe Exam Browser 2.0 und neuere Versionen</strong><br />
-        </a>(momentan nur in Englisch verfügbar)</p>
-        
-          <h2 class="page-header">Safe Exam Browser für Windows (ab Version 1.8)          </h2><div id="CollapsiblePanel1" class="CollapsiblePanel">
-            <div class="CollapsiblePanelTab" tabindex="0"><strong>Inhalt</strong> <span class="textklein">Verbergen/Zeigen</span></div>
-            <div class="CollapsiblePanelContent"> <a href="#ConfigurationFiles">Konfigurationsdateien</a><br />
-                <a href="#Certificates">Zertifikate</a><br />
-                <a href="#ConnectBrowserAndTest">Test und Browser verbinden</a><br />
-                <a href="#LMSExtensions">LMS-Erweiterungen</a> </div>
-          </div>
-          
-          <h3 class="page-header seb-section-header sebnavbar-link" id="ConfigurationFiles">
-              <a class="anchorjs-link" href="#ConfigurationFiles"></a>
-              Konfigurationsdateien
-          </h3>
-                      
-          <p>Es gibt zwei Konfigurationsdateien für SEB Windows: <span class="path">SebStarter.ini</span> und <span class="path">MsgHook.ini</span>. Diese befinden sich:<br />
-          </p>
-          <ul class="seblist">
-            <li>unter Windows XP:<br />
-              im gemeinsamen Anwendungsdaten-Verzeichnis, z.B.<br />
-              <span class="path">C:\Dokumente und Einstellungen\Alle Benutzer\Anwendungsdaten\<br />
-              ETH Zuerich\SEB Windows 1.9.1</span></li>
-            <li>unter Windows Vista, Windows 7 und Windows 8:<br />
-              im Programmdaten-Verzeichnis, z.B.<br />
-              <span class="path">C:\Programmdaten\ETH Zuerich\SEB Windows 1.9.1</span></li>
-          </ul>
-<p>Um SEB für eine Online-Prüfung zu konfigurieren, kann der <strong>Dozent</strong> die beiden ini-Dateien mit einem beliebigen Texteditor wie z.B.<em> Notepad</em> bearbeiten. Viel einfacher ist es aber, auf den mit SEB mitgelieferten GUI-Editor <em><strong>SebWindowsConfig.exe</strong></em> doppelzuklicken. Im sich öffnenden Fenster <em><strong>SEB Windows Configuration Window</strong></em> werden die beiden mit SEB mitgelieferten Konfigurations-Dateien  <em><strong>SebStarter.ini</strong></em> und <em><strong>MsgHook.ini</strong></em> dann automatisch geladen. Sie besitzen Voreinstellungen, die im GUI-Fenster angezeigt werden:<br />
-  <br />
-  <img class="img-responsive" src="images/1.9/SebWindowsConfigGUI01HalfCut.png" /><br />
-</p>
-<p>Der Dozent kann diese Einstellungen per Mausklicks und Tastatureingaben im GUI-Editor ändern und seine Einstellungen durch Klick auf <em><strong>Save ... config file </strong></em>wieder auf Festplatte speichern. Auch das Neuladen der Dateien ist mittels <em><strong>Open ... config file</strong></em> möglich, ebenso das Zurücksetzen auf die Voreinstellungen (<strong><em>Default ... settings</em></strong>) oder die zuletzt von Datei geladenen Werte (<strong><em>Restore ... config file</em></strong>):<br />
-  <br />
-  <img class="img-responsive" src="images/1.9/SebWindowsConfigGUI02HalfCut.png" /><br />
-</p>
-<p>Zum Schluss kann der Editor mit oder ohne Abspeichern der beiden Konfigurations-Dateien verlassen werden (<em><strong>Save both config files and exit</strong></em> bzw. <em><strong>Exit without saving</strong></em>).</p>
-<p><span class="path">SebStarter.ini </span>ist die primäre Konfigurationsdatei. Untenstehend die Voreinstellungen der mit SEB Windows 1.9.1 mitgelieferten <em>SebStarter.ini</em>:<br/>
-<div class="sourcecode">
-            <p>[SEB]</p>
-            <p>[SebStarterConfigFile]</p>
-            <p>WriteSebStarterLogFile=1</p>
-            <p>[InsideSeb]</p>
-            <p>InsideSebEnableSwitchUser=0<br />
-              InsideSebEnableLockThisComputer=0<br />
-              InsideSebEnableChangeAPassword=0<br />
-              InsideSebEnableStartTaskManager=0<br />
-              InsideSebEnableLogOff=0<br />
-              InsideSebEnableShutDown=0<br />
-              InsideSebEnableEaseOfAccess=0<br />
-              InsideSebEnableVmWareClientShade=0</p>
-            <p>[OutsideSeb]</p>
-            <p>OutsideSebEnableSwitchUser=1<br />
-              OutsideSebEnableLockThisComputer=1<br />
-              OutsideSebEnableChangeAPassword=1<br />
-              OutsideSebEnableStartTaskManager=1<br />
-              OutsideSebEnableLogOff=1<br />
-              OutsideSebEnableShutDown=1<br />
-              OutsideSebEnableEaseOfAccess=1<br />
-              OutsideSebEnableVmWareClientShade=1</p>
-            <p>[SecurityOptions]</p>
-            <p>AllowVirtualMachine=0<br />
-              ForceWindowsService=1<br />
-              CreateNewDesktop=1<br />
-              ShowSebApplicationChooser=1<br />
-              HookMessages=1<br />
-              EditRegistry=1<br />
-              MonitorProcesses=0<br />
-              ShutdownAfterAutostartProcessTerminates=0</p>
-            <p>[OnlineExam]</p>
-            <p>SebBrowser=Seb,../xulrunner/xulrunner.exe -app &quot;..\xul_seb\seb.ini&quot; -profile &quot;%LOCALAPPDATA%\ETH Zuerich\xul_seb\Profiles&quot;<br />
-              AutostartProcess=Seb<br />
-              ExamUrl=http://www.safeexambrowser.org/<br />
-              PermittedApplications=Calculator,calc.exe;Notepad,notepad.exe;</p>
-            <p>[OtherOptions]</p>
-            <p>Win9xKillExplorer=1<br />
-              Win9xScreenSaverRunning=0<br />
-              StrongKillProcessesBefore=<br />
-              StrongKillProcessesAfter=</p>
-</div>
-            </p>
-            <p> <br />
-              <strong>Wichtige Optionen der <em>SebStarter.ini</em>-Datei:</strong><br />
-              <strong><br />
-              WriteLogFileSebStarterLog</strong><br />
-              Der SEB-Client kann <strong>Log-Dateien</strong> schreiben, welche hilfreich zur Analyse etwaiger Probleme beim Betrieb von SEB sind. Hierzu muss in der Datei <em><strong>SebStarter.ini</strong></em> bzw. <em><strong>MsgHook.ini</strong></em> jeweils die Option<em> WriteLogFileSebStarterLog=1</em> bzw. <em>WriteLogFileMsgHookLog=1</em> gesetzt werden.<br />
-Im Tool <em><strong>SebWindowsConfig.exe</strong></em> lauten diese Optionen <em>Write logfile SebStarter.log</em> und <em>Write logfile MsgHook.log</em> .<br />
-Beim Betrieb des SEB-Client werden dann die log-Dateien <em><strong>SebStarter.log</strong></em> und <em><strong>MsgHook.log</strong></em> in dasselbe Verzeichnis geschrieben wie ihre entsprechenden ini-Dateien.<br />
-<strong><br />
-      AllowVirtualMachine</strong><br />
-            legt fest, ob der SEB-Client auf einer Virtuellen Maschine laufen darf (z.B. für Prüfungen in virtuellen Desktop-Umgebungen)
-            oder nicht (um mögliche Manipulationen zu verhindern).<br />
-<br />
-<strong>ForceWindowsService</strong><br />
-            legt fest, ob der SEB-Client nur in Verbindung mit dem SEB-Windows-Service laufen soll. Der Zweck des SEB-Windows-Service wird im folgenden erklärt:<br />
-            <br />
-            <br />
-            Einige Werte, die in der Windows-Registry-Datenbank gespeichert werden, beeinflussen das Systemverhalten von Windows und damit die Sicherheit von Online-Prüfungen. Seit Windows Vista werden diese Optionen im <strong>Windows-Sicherheits-Bildschirm</strong> mit dem <strong>blauen Desktop-Hintergrund</strong> angezeigt, der beim Drücken der Tastenkombination Ctrl_Alt_Del erscheint. (Bis Windows XP wurde beim Drücken von Ctrl_Alt_Del direkt der Task Manager aufgerufen).<br />
-            <br />
-            In der Regel sollten für eine Online-Prüfung alle diese Optionen deaktiviert werden, um Manipulationen oder den Zugriff auf unerlaubte Hilfsmittel zu verhindern. Dies betrifft vor allem den Task Manager, da von diesem aus Programme beendet oder gestartet werden können, also auch unerlaubte Hilfsprogramme. Deshalb sind in der Voreinstellung alle Werte auf <em>Enable...= 0 </em>gesetzt (bzw. sind nicht angekreuzt).<br />
-            <br />
-            Bis einschliesslich Windows XP war der Benutzer üblicherweise als Administrator eingeloggt, so dass der SEB-Client (<em><strong>SebStarter.exe</strong></em>) die Windows-Registry-Werte selber setzen konnte, da er die nötigen Rechte dazu hatte. <br />
-            <br />
-            Seit Windows Vista sind die Benutzer (also auch die Prüflinge) aus Sicherheitsgründen dazu angehalten, sich nicht mehr als Administrator, sondern nur noch als Standardbenutzer in den Rechner einzuloggen. Wird der SEB-Client von einem Standardbenutzer gestartet, hat er jedoch nicht die notwendigen Rechte, um die Windows-Registry-Werte zu setzen.<br />
-            <br />
-            Es ist deshalb ein im Hintergrund mit Administrator-Rechten laufender <strong>SEB-Windows-Service</strong> unabdingbar, der diese Aufgabe übernimmt. Dieser wird in einer .msi-Datei zusammen mit dem SEB-Client ausgeliefert, vom Microsoft Installer automatisch mit installiert und gestartet. Der SEB-Windows-Service funktioniert auch unter Windows XP.<br />
-            <br />
-Die Windows-Registry-Werte im einzelnen:<br />
-            <br />
-          <strong>EnableSwitchUser<br />
-          </strong>aktiviert die Schaltfläche &quot;Benutzer wechseln&quot; bzw. &quot;Switch User&quot;.<br />
-            <br />
-          <strong>EnableLockThisComputer<br />
-          </strong>aktiviert die Schaltfläche &quot;Computer sperren&quot; bzw. &quot;Lock this computer&quot;.<br />
-            <br />
-            <strong>EnableChangeAPassword<br />
-            </strong>aktiviert die Schaltfläche &quot;Kennwort ändern...&quot; bzw. &quot;Change a password...&quot;<br />
-<br />
-          <strong>EnableStartTaskManager<br />
-          </strong>aktiviert die Schaltfläche &quot;Task-Manager starten&quot; bzw. &quot;Start Task Manager&quot;.<br />
-          <br />
-          Bemerkung:<br />
-          Normalerweise macht es keinen Sinn, den Task Manager innerhalb von SEB (also während einer Online-Prüfung) zuzulassen. Ausserdem wird SEB gewöhnlich in einem neuen  Desktop gestartet (siehe Option <em><strong>CreateNewDesktop</strong></em> weiter unten), was ein eventuelles Task-Manager-Fenster verdecken und unsichtbar machen würde. Falls man den Task Manager in SEB trotzdem zulassen möchte, so muss <em><strong>CreateNewDesktop</strong></em> deaktiviert sein. Eine alternative Möglichkeit besteht darin, den Task Manager als Drittapplikation <span class="codetext">TaskManager,taskmgr.exe;</span> zu den <em><strong>PermittedApplications</strong></em> (siehe unten) hinzuzufügen.<br />
-          <br />
-          <strong>EnableLogOff<br />
-          </strong>aktiviert die Schaltfläche &quot;Abmelden&quot;  bzw. &quot;Log off&quot;.<br />
-<br />
-  <strong>EnableShutDown<br />
-  </strong>aktiviert die Schaltfläche &quot;Herunterfahren&quot; bzw. &quot;Shutdown&quot; in der rechten unteren Ecke.<br />
-  <br />
-          <strong>EnableEaseOfAccess<br />
-          </strong>aktiviert die Schaltfläche &quot;Erleichterter Zugriff&quot; bzw. &quot;Ease of Access&quot; in der linken unteren Ecke, welche Hilfen z.B. für seh- oder hörgeschädigte Menschen bietet, wie z.B. die Bildschirmlupe.<br />
-            <br />
-            <strong>EnableVmWareClientShade</strong><br />
-          aktiviert auf einem etwaigen virtuellen Desktop die &quot;Shade&quot;-Leiste am oberen Rand des Bildschirms.<br />
-          </p>
-            <p>Ab SEB Windows 1.8.3 werden diese Windows-Registry-Werte <strong>zweifach</strong> konfiguriert. Die Optionen <strong>InsideSeb...</strong> legen die Werte <em><strong>innerhalb</strong></em> von SEB fest (die also während einer Prüfung gültig sind, wenn SEB läuft). Die Optionen <strong>OutsideSeb...</strong> legen die Werte <em><strong>ausserhalb</strong></em> von SEB fest (die also im Normalbetrieb gültig sind, wenn SEB nicht läuft). Die Standardvorgaben sind, <em><strong>innerhalb</strong></em> von SEB alle Optionen <em><strong>auszuschalten</strong></em> und <em><strong>ausserhalb</strong></em> von SEB alle Optionen <em><strong>einzuschalten</strong></em>.<br />
-              <br />
-            Der Grund für dieses Vorgehen:<br />
-            <br />
-              Falls es Probleme beim Betrieb von SEB gibt und SEB vorzeitig verlassen wird oder aus irgendeinem Grund abstürzt, sind die Windows-Registry-Werte <strong>verstellt</strong>, z.B. der Task Manager auch im Normalbetrieb gesperrt, da für den Computer immer noch die <em><strong>InsideSeb</strong></em>-Werte gelten. Um die korrekten Werte wiederherzustellen, war es in diesem Fall notwendig, <em><strong>manuell als Administrator</strong></em> die Windows-Registry zu bearbeiten, was umständlich und fehleranfällig ist.<br />
-              <br />
-              Ab SEB Windows 1.8.3 genügt es jedoch (sofern der SebWindowsService noch läuft), SEB noch einmal zu starten und mit der <strong>SEB-Austritts-Sequenz</strong> (z.B. F3_F11_F6, siehe unten)<strong> ordnungsgemäss </strong>wieder zu verlassen. Beim Verlassen werden dann die Registry-Werte wieder auf die <em><strong>OutsideSeb</strong></em>-Werte zurückgesetzt, und der Task Manager ist wieder verfügbar.<br />
-              <br />
-              <br />
-              Weitere Optionen, die nichts mit den Windows-Registry-Werten zu tun haben:<br />
-            <br />
-            <strong>CreateNewDesktop</strong></p>
-          <p>legt fest, ob der SEB-Client in einem neu erzeugten Desktop-Fenster (im Vollbildmodus) ausgeführt werden soll, so dass u.a. die Taskleiste und das Startmenü am unteren Bildschirmrand ausgeblendet sind. (Bemerkung: Auch der Task Manager kann dann, selbst wenn er mit <strong>EnableStartTaskManager</strong> aktiviert wurde, in SEB nicht mehr benutzt werden, da er im Hintergrund  unsichtbar ist).<br />
-          </p>
-          <p><strong>ShowSebApplicationChooser</strong></p>
-          <p>legt fest, ob nach dem Starten von SEB links oben ein Popup-Fenster für zugelassene Drittapplikationen erscheint, wenn man Alt_Tab drückt. Für Prüfungen mit Drittapplikationen muss dieser Wert auf 1 gesetzt werden, für Prüfungen ohne Drittapplikationen kann man auf dieses Popup-Fenster verzichten und den Wert auf 0 setzen.
-            <br />
-            <br />
-          <strong>PermittedApplications</strong></p>
-          <p>legt die zugelassenen Drittapplikationen fest.
-            SEB kann zusammen mit anderen Anwendungen laufen, beispielsweise dem Taschenrechner (<em>Calculator</em>) oder dem Notizbuch (<em>Notepad</em>), welche beide standardmässig voreingestellt sind.
-            In diesem Fall muss das  Popup-Fenster für die Auswahl von Drittapplikationen aktiviert werden (<em>ShowSebApplicationChooser</em> auf 1 setzen) und diese Drittapplikationen müssen zu <em>PermittedApplications</em> hinzugefügt werden. Sie müssen das folgende Format haben:<br />
-            <br />
-            <span class="codetext">[application1,
-              Pfad-zur-application1/application1-name;application2,Pfad-zur-application2/application2-name;application3,
-              Pfad-zur-application3/application3-name]</span>.<br />
-            <br />
-            Die Applikationen werden mit  Strichpunkten voneinander abgetrennt. Alternativ dazu kann man die Pfade auch in der Skript-Datei <em><strong>SebStarter.bat</strong></em> eintragen. Das Format sieht dann so aus:<br />
-            <br />
-          </p>
-          <div class="sourcecode">
-            <p class="sourcecode">...<br />
-              set  PermittedAppDir1=&quot;%ProgramFiles%\VMware\VMware  View\Client\bin<br />
-set PermittedAppDir1(x86)=&quot;%ProgramFiles(x86)%\VMware\VMware View\Client\bin&quot; <br />
-...<br />
-path %path%;%PermittedAppDir1%<br />
-path %path%;%PermittedAppDir1(x86)%<br />
-...<br />
-SebStarter.exe<br />
-...
-<br />
-            </p>
-          </div>
-          <p><br />
-            In diesem Fall muss SEB durch Doppelklick auf <em><strong>SebStarter.bat</strong></em> statt <em><strong>SebStarter.exe</strong></em> gestartet werden. Das Skript erweitert die Umgebungsvariable PATH um die Pfade zu den Drittapplikationen und ruft dann SEB auf.<br />
-            <br />
-          <strong>AutostartProcess</strong></p>
-          <p>legt einen automatisch startenden Prozess fest. In der Regel ist dies der SEB-Client (<em>AutostartProcess=Seb</em>) zusammen mit einer Browser-Komponente. Momentan ist es der XULRunner, der in die Zeile <em>SebBrowser=...</em> eingetragen ist.<br />
-          </p>
-          <p>Spezielles Szenario:<br />
-          Möchte man den SEB nur als <strong>reine Kiosk-Applikation ohne Browser</strong> verwenden, um z.B. eine lokale Prüfungs-Anwendung ohne Learning-Management-System abzusichern, so muss man <em>AutostartProcess=</em> (ohne das Wort <em>Seb</em>) setzen.<br />
-          <br />
-          <strong>MonitorProcesses</strong></p>
-          <p>Wenn aktiviert, werden alle laufenden Applikationen bzw. Prozesse überwacht. Falls versucht wird, eine nicht erlaubte Anwendung zu starten  (kein Eintrag in <em>PermittedApplications</em>), wird diese Anwendung gestoppt. <strong>Hinweis</strong>: bisweilen bereitet diese Option Probleme; darum sollte sie im Zweifelsfalle deaktiviert werden (<em>MonitorProcesses=0</em> setzen).<br />
-          <br />
-          <strong>HookMessages</strong></p>
-          <p>Wenn aktiviert, fängt SEB Tastenkombinationen wie Alt_F4
-            oder den rechten Mausklick ab. In der anderen Konfigurationsdatei <span class="path">MsgHook.ini</span> kann im Detail eingestellt werden, welche Tastenkombinationen erlaubt sind und welche nicht. Untenstehend die Voreinstellungen der mit SEB Windows 1.9.1 mitgelieferten <em>MsgHook.ini</em>::<br/>
-          </p>
-          <div class="sourcecode">
-            <p>[SEB]</p>
-            <p>[MsgHookConfigFile]</p>
-            <p>WriteMsgHookLogFile=1</p>
-            <p>[SpecialKeys]</p>
-            <p>EnableEsc=0<br />
-              EnableCtrlEsc=0<br />
-              EnableAltEsc=0<br />
-              EnableAltTab=1<br />
-              EnableAltF4=0<br />
-              EnableStartMenu=0<br />
-              EnableRightMouse=0</p>
-            <p>[FunctionKeys]</p>
-            <p>EnableF1=0<br />
-              EnableF2=0<br />
-              EnableF3=0<br />
-              EnableF4=0<br />
-              EnableF5=1<br />
-              EnableF6=0<br />
-              EnableF7=0<br />
-              EnableF8=0<br />
-              EnableF9=0<br />
-              EnableF10=0<br />
-              EnableF11=0<br />
-              EnableF12=0</p>
-            <p>[ExitSequence]</p>
-            <p>B1=114<br />
-              B2=122<br />
-              B3=117</p>
-    </div>
-            </p>
-            <p>        Im obigen Beispiel sind die meisten Tastenkombinationen deaktiviert (<em>Enable...=0</em> bedeutet &quot;<em>Aktivieren = Nein</em>&quot;). Das bedeutet, mit dieser Konfiguration sind nur wenige Tastenkombinationen erlaubt. </p>
-            <p> Eine Ausnahme ist die <strong>SEB-Austritts-Sequenz</strong>, mit der SEB jederzeit verlassen werden kann. Es handelt sich um eine Kombination von drei Funktionstasten, die in einer bestimmten Reihenfolge gedrückt  und dann gleichzeitig  gehalten werden müssen (ähnlich wie Strg_Alt_Entf bzw. Ctrl_Alt_Del zum Aufrufen des Windows-Sicherheits-Bildschirms bzw. des Task Managers). Voreinstellung ist die Tastenkombination <span class="quote">F3_F11_F6</span>. Dies bedeutet, die Funktionstasten F3, F11, F6 müssen in <span class="quote">genau dieser Reihenfolge</span> gedrückt und einen Augenblick gehalten werden. </p>
-            <p> Die Sequenz zum Beenden von SEB kann in <span class="path">MsgHook.ini</span> mittels der Variablen B1, B2 und B3 angepasst werden.  Die Funktionstasten F1, F2, ..., F12 sind als Dezimalwerte (<span class="quote">virtuelle Tastencodes</span>) codiert, entsprechend der untenstehenden Tabelle: </p>
-            <table class="table codeblock" border="1" id="codeblock">
-            <tr>
-                <th>F-Taste</th>
-                <th>Code</th>
-              </tr>
-            <tr>
-                <td> F1 </td>
-                <td> 112 </td>
-              </tr>
-            <tr>
-                <td> F2 </td>
-                <td> 113 </td>
-              </tr>
-            <tr>
-                <td> F3 </td>
-                <td> 114 </td>
-              </tr>
-            <tr>
-                <td> F4 </td>
-                <td> 115 </td>
-              </tr>
-            <tr>
-                <td> F5 </td>
-                <td> 116 </td>
-              </tr>
-            <tr>
-                <td> F6 </td>
-                <td> 117 </td>
-              </tr>
-            <tr>
-                <td> F7 </td>
-                <td> 118 </td>
-              </tr>
-            <tr>
-                <td> F8 </td>
-                <td> 119 </td>
-              </tr>
-            <tr>
-                <td> F9 </td>
-                <td> 120 </td>
-              </tr>
-            <tr>
-                <td> F10 </td>
-                <td> 121 </td>
-              </tr>
-            <tr>
-                <td> F11 </td>
-                <td> 122 </td>
-              </tr>
-            <tr>
-                <td> F12 </td>
-                <td> 123 </td>
-              </tr>
-          </table>
-            <p> Wenn wir nun die Variable <strong>B1</strong> auf 115 setzen:
-          <div class="sourcecode"> <span class="sourcecode">B1=115</span> </div>
-            <p>ändert sich die erste Funktionstaste, die gedrückt werden muss, von  F3
-            auf F4. Dies weil wir die <strong>erste</strong> Variable 
-            B1 geändert haben und 115 der Dezimalwert des virtuellen Tastencodes für F4 ist.
-            Weil wir B2 und B3 nicht geändert haben, bleiben die zweite und dritte Funktionstaste gleich; die Sequenz zum Verlassen von SEB ändert sich also vom Standard  F3_F11_F6 zur benutzerdefinierten Sequenz F4_F11_F6. </p>
-            <p>Mit B2 und B3 kann man natürlich auch die anderen beiden Funktionstasten ändern, beispielsweise:<br/>
-          </p>
-            <div class="sourcecode">
-            <p class="sourcecode">B1=115</p>
-            <p class="sourcecode">B2=116</p>
-            <p class="sourcecode">B3=117</p>
-          </div>
-            <p>ändert die Sequenz zum Verlassen von SEB auf F4_F5_F6.<br />
-              <br />
-              <strong>Wichtig:</strong> Falls Sie eine SEB-Austritts-Sequenz ausprobieren und das Verlassen des SEB trotzdem nicht funktioniert, hilft es eventuell, eine <strong>andere Sequenz</strong> auszuprobieren. Zum Beispiel ist die Sequenz F1_F2_F3 erfahrungsgemäss ungeeignet. Möglicherweise ist die Taste F1 sogar völlig zu meiden, da sie von vielen Programmen für die Hilfe-Funktion reserviert ist und auch für die Windows-Hilfe zuständig ist. Höhere Funktionstasten scheinen weniger problematisch zu sein.<br />
-              <br />
-Falls Sie <strong>aus dem SEB nicht mehr herauskommen</strong> und nach Drücken von Ctrl_Alt_Del auch der Task Manager gesperrt ist, hilft nach momentanem Entwicklungsstand leider nur ein Neustart des Rechners. Nach dem Neustart können Sie die im Programmdaten-Verzeichnis liegende Datei <em><strong>MsgHook.ini</strong></em> kopieren, darin eine <strong>andere Tastenkombination</strong> einstellen, diese geänderte <em>MsgHook.ini</em> in das Programmdaten-Verzeichnis zurückkopieren und damit die alte <em>MsgHook.ini</em> überschreiben bzw. ersetzen. Sodann können Sie SEB noch einmal starten und die neue SEB-Austritts-Sequenz testen.<br />
-</p>
-            <p><strong>Bemerkungen:<br />
-              <br />
-            </strong>1.) 
-            Wenn Drittapplikationen von SEB erlaubt werden sollen, muss auch die Tastenkombination  Alt_Tab zugelassen werden:</p>
-            <div class="sourcecode">
-            <p class="sourcecode">EnableAltTab=1</p>
-</div>
-            </p>
-            <p> in <span class="path">MsgHook.ini</span>, ausserdem
-          <div class="sourcecode">ShowSebApplicationChooser=1</div>
-            <p>in <span class="path">SebStarter.ini</span>.
-    In SEB muss man dann Alt_Tab drücken, was das Popup-Fenster <strong><em>Zugelassene Anwendungen</em></strong> aufstartet, mit welchem man die gewünschte Drittapplikation auswählen kann.<br />
-    <br />
-    </p>
-            <p>            2.) Wenn das <em><strong>Startmenü</strong></em> in SEB zugelassen werden soll, muss <em><strong>CreateNewDesktop </strong></em>deaktiviert sein, denn ein neuer Desktop würde das Startmenü überdecken und damit unsichtbar machen. Man muss in diesem Fall also<br />
-            </p>
-            <div class="sourcecode">
-              <p class="sourcecode">EnabeStartMenu=1</p>
-</div>
-            </p>
-            <p> in <span class="path">MsgHook.ini</span> und</p>
-    <div class="sourcecode">
-              <p class="sourcecode">CreateNewDesktop=0</p>
-            </div>
-            </p>
-            <p> in <span class="path">SebStarter.ini</span> setzen.<br />
-            </p>
-            
-          <h3 class="page-header seb-section-header sebnavbar-link" id="Certificates">
-              <a class="anchorjs-link" href="#Certificates"></a>
-              Zertifikate
-          </h3>
-            
-            <p>In SEB  mit XULRunner (Version 1.4 und neuer) können Probleme mit SSL-Zertifikaten auftreten:</p>
-            <ul class="seblist">
-            <li>Wenn Sie die Kommunikation zum Prüfungsserver/LMS mit SSL schützen, kann es
-                zu Problemen mit dem SEB XULRunner kommen. Das Problem tritt auf, wenn Ihr
-                Serverzertifikat  von einem Zwischenzertifikat (Intermediate Certificate)
-                signiert wurde anstatt direkt vom vertrauenswürdigen und im Browser
-                vorhandenen CA Zertifikat. In diesem Fall verlang der Browser die gesamte
-                Vertrauenskette, um die Echtheit zu validieren. Ihr Webserver muss die
-                fehlenden Zertifikate zusätzlich ausliefern.<br />
-                Weitere Informationen finden Sie im Handbuch Ihres Webservers: <a href="http://httpd.apache.org/docs/2.2/mod/mod_ssl.html#sslcertificatechainfile" target="_blank">Apache 2.2</a>, <a href="http://support.microsoft.com/kb/954755" target="_blank">IIS</a>.</li>
-            <li>Selbst-signierte Zertifikate müssen in SEBs XULRunner importiert werden. Da XULRunner keine einfache Möglichkeit bietet, für nicht generell vertrauenswürdige Zertifikate Ausnahmen hinzuzufügen, können Sie die Seite in Firefox öffnen, das Zertifikat akzeptieren und dann die Datei  <strong>cert_override.txt</strong> in das XULRunner-Anwendungsprofil kopieren. </li>
-          </ul>
-          
-          <h3 class="page-header seb-section-header sebnavbar-link" id="ConnectBrowserAndTest">
-              <a class="anchorjs-link" href="#ConnectBrowserAndTest"></a>
-              Test und Browser verbinden
-          </h3>
-            
-            <p>Bevor Sie SEB starten, sollten Sie die Startseite Ihrer Online-Prüfung festlegen, und welche Tastenkombinationen während der Online-Prüfung durch SEB unterdrückt werden sollen. Diese wurden oben im Abschnitt <a href="#ConfigurationFiles">Konfigurationsdateien</a> beschrieben. Für's erste können Sie auch die Standard-Vorgabewerte benutzen, die im heruntergeladenen SEB schon vorhanden sind.<br />
-              <br />
-          Die Start-URL von SEB ändert man, indem man in der Datei <em>SebStarter.ini</em> den Wert <em>ExamUrl</em> auf die entsprechende Web-Adresse setzt, z.B.</p>
-            <div class="sourcecode">
-              <p class="sourcecode">ExamUrl=http://www.safeexambrowser.org/</p>
-            </div>
-            
-          <h3 class="page-header seb-section-header sebnavbar-link" id="LMSExtensions">
-              <a class="anchorjs-link" href="#LMSExtensions"></a>
-              LMS-Erweiterungen
-          </h3>
-            
-            <p>In aktuellen Versionen von ILIAS, OpenOlat und Moodle werden keine Erweiterungen mehr benötigt, um Safe Exam Browser zu verwenden. Die Verbindungsmöglichkeit mit SEB ist bereits in diesen LMS eingebaut. Falls eine ältere ILIAS-Version benutzt wird, finden sich Informationen, wie das Skin &quot;Naviless&quot; in ILIAS installiert wird, im <span class="quote">ILIAS Information Center</span>. Und für ältere Moodle-Versionen finden sich Informationen zur Installation der Erweiterung in der Readme-Datei, die an die Download-Datei angehängt ist.</p>
 
-          <!-- / Content --> 
+          <h2 class="page-header sebnavbar-link" id="introduction">
+            <a class="anchorjs-link" href="#introduction"></a>
+            Safe Exam Browser 3.x für Windows
+          </h2>
+
+          <p>Safe Exam Browser – SEB für Windows öffnet ein Webbrowser-Fenster ohne Navigationselemente und versetzt den Computer in einen Kioskmodus, der verhindert, dass zu anderen Anwendungen gewechselt oder SEB vorzeitig beendet wird. <span class="half_linespace">SEB ermöglicht sichere Prüfungen sowohl auf nicht verwalteten Computern wie den eigenen Laptops der Studierenden als auch in verwalteten Umgebungen</span>. Derzeit lässt sich SEB in die weit verbreiteten Learning-Management-Systeme (LMS) Moodle, ILIAS und OpenOlat sowie in mehrere kommerzielle und nicht kommerzielle Prüfungssysteme integrieren, zum Beispiel in Inspera Assessment. Grundsätzlich kann SEB problemlos mit den meisten webbasierten Online-Quiz- und E-Assessment-Systemen verwendet werden.</p>
+          <p>Mit Version 3.x wurde der Safe Exam Browser umfassend überarbeitet. SEB wurde nach aktuellen Standards von Grund auf neu programmiert. Die grundlegende Funktionalität blieb erhalten. Einige der Änderungen sind:</p>
+          <ul>
+            <li>&nbsp;Neue eingebettete Browser-Engine (Chromium)</li>
+            <li>&nbsp;Eigene Builds für 32-Bit- und 64-Bit-Betriebssysteme</li>
+            <li>&nbsp;Zugriff auf die Entwicklerwerkzeuge der Browser-Engine (für Webentwickler)</li>
+            <li>&nbsp;Echtzeit-Zugriff auf das Anwendungsprotokoll von SEB (z.B. um Funktionen wie den URL-Filter zu testen)</li>
+            <li>&nbsp;Vollständig automatisiertes Build-System mit Unit-Tests</li>
+            <li>&nbsp;SEB-Funktionen für die &quot;Deeper Integration&quot; mit Moodle 3.9 und neuer</li>
+            <li>&nbsp;Unterstützung für <a href="https://seb-server.readthedocs.io/en/stable/">SEB Server</a> mit LMS-Integration und Live-Remote-Proctoring</li>
+            <li>&nbsp;Unterstützung für Live-Remote-Proctoring mit Zoom und Jitsi Meet (experimentell)</li>
+
+          </ul>
+
+          <p>Eine vollständige Liste aller Funktionen finden Sie in den Release Notes. Der gesamte Funktionsumfang von SEB 2.x soll schrittweise in kommenden Versionen verfügbar werden.</p>
+          <p><strong>Das folgende Handbuch erklärt aus der Sicht von Prüfungsadministratoren, wie SEB für Windows konfiguriert und verwendet wird.</strong> SEB ist ein sehr flexibles und modulares Werkzeug. Eine Dokumentation für Prüfungsteilnehmende darüber, wie SEB mit einem bestimmten Prüfungs-Setup und den verschiedenen unterstützten Prüfungssystemen zu verwenden ist, sollte deshalb von der Institution, die SEB einsetzt, oder von deren E-Assessment-Anbieter bereitgestellt werden.</p>
+          <p><strong>Hinweis:</strong> Die Benutzeroberfläche des SEB-Konfigurationswerkzeugs ist englisch. Die Namen der Reiter und Einstellungen werden in diesem Handbuch deshalb so wiedergegeben, wie sie im Konfigurationswerkzeug und in den Bildschirmfotos erscheinen.</p>
+
+
+        </div>
+        <!-- / Document Section -->
+
+        <!-- Document Section -->
+        <div class="bs-docs-section">
+
+          <h3 class="page-header sebnavbar-link" id="features">
+            <a class="anchorjs-link" href="#features"></a>
+          Funktionen von SEB </h3>
+
+        <p>SEB deaktiviert die Optionen des <strong>Windows-Sicherheits-Bildschirms</strong> (der mit Ctrl+Alt+Del bzw. Strg+Alt+Entf aufgerufen wird), nämlich <strong>Sperren</strong>, <strong>Benutzer wechseln</strong>, <strong>Abmelden</strong>, <strong>Kennwort ändern</strong>, <strong>Task-Manager (starten)</strong>, <strong>Herunterfahren, Neu starten</strong> und <strong>Erleichterte Bedienung</strong>. SEB deaktiviert die <strong>Windows-Taskleiste</strong> und das <strong>Startmenü</strong> (Schaltfläche in der linken unteren Ecke des Bildschirms), den <strong>App-/Task-/Fensterwechsler</strong> (der mit Alt-Tab und Windows-Tab aufgerufen wird) sowie das Drucken. Zudem kann festgelegt werden, ob Benutzer SEB beenden können und ob dafür ein Beenden-Passwort eingegeben werden muss.</p>
+
+        <p>SEB kann so konfiguriert werden, dass er nach dem Abgeben der Prüfung ohne Eingabe eines Beenden-Passworts beendet wird. Dazu wird ein <span class="quote">Quit-Link</span> festgelegt und auf der Zusammenfassungsseite platziert, die das LMS nach dem Abgeben der Prüfung anzeigt.</p>
+
+        <p>Im Browserfenster steht kein Kontextmenü zur Verfügung (weder per rechter Maustaste noch per Shift-F10).</p>
+
+        <p>SEB erkennt, wenn er in einer virtuellen statt in einer nativen Umgebung gestartet wurde, und verweigert den Betrieb, sofern dieser nicht ausdrücklich erlaubt wurde. Diese Erkennung virtueller Maschinen hilft, Manipulationen der Prüfungsumgebung zu verhindern, wenn SEB in nicht verwalteten Umgebungen eingesetzt wird.</p>
+
+        <p>SEB für Windows basiert neu auf dem Chromium Embedded Framework<b><i>&nbsp;CEF </i></b>(im Gegensatz zur Browser-Engine <em><strong>WebKit</strong></em>, die von SEB für macOS eingesetzt wird und auch von Safari und einigen Open-Source-Browsern verwendet wird).</p>
+
+        <p>SEB für Windows kann während einer Prüfung zusammen mit zusätzlichen Anwendungen (Drittapplikationen) verwendet werden. Sie können in Ihrer Online-Prüfung verlinkte Dateien herunterladen und öffnen, sie in einer Drittapplikation bearbeiten und die Resultate anschliessend wieder in Ihr Online-Quiz/LMS hochladen.</p>
+        <p>SEB verwendet verschlüsselte <span class="quote">.seb</span>-Einstellungsdateien, mit denen SEB für jede Prüfung individuell konfiguriert werden kann. Siehe auch das Dokument <a href="../presentations/HowTo_SEB2.0.pdf" target="_blank">How to use SEB 2.0</a> (englisch), welches das Konzept hinter SEB erklärt.</p>
+        <p>SEB erlaubt es, den Prüfungsstart und die SEB-Konfiguration auf viele Arten zu verwalten. Dadurch wird je nach Ihren spezifischen Bedürfnissen ein breites Spektrum an Szenarien unterstützt.</p>
+        <p><strong><span class="red">Bitte beachten Sie, dass Sie auch Ihr Prüfungssystem korrekt konfigurieren müssen, damit es sicher abgeriegelt ist.</span></strong> SEB riegelt grundsätzlich nur die Prüfungs-Client-Computer ab, nicht aber das Prüfungssystem oder das Quiz-Modul eines Learning-Management-Systems. <strong>Konsultieren Sie die Dokumentation Ihres Prüfungs- bzw. Learning-Management-Systems, um zu erfahren, wie dieses korrekt abgesichert wird.</strong></p>
+        </div>
+        <!-- / Document Section -->
+
+        <!-- Document Section -->
+        <div class="bs-docs-section">
+
+          <h3 class="page-header sebnavbar-link" id="LMS">
+            <a class="anchorjs-link" href="#LMS"></a>
+            SEB mit unterstützten LMS verwenden
+          </h3>
+
+          <p>Einige Learning-Management-Systeme benötigen Plugins, um sichere Prüfungen mit SEB vollständig zu unterstützen, andere bieten eine eingebaute Unterstützung.</p>
+
+          <h4 class="seb-section-header sebnavbar-link" id="moodle">
+            <a class="anchorjs-link" href="#moodle"></a>
+            SEB mit Moodle verwenden
+          </h4>
+
+          <p>Die SEB-Unterstützung in Moodle hat folgende Ziele:</p>
+          <ol>
+            <li>Während einer Prüfung dürfen keine Links angezeigt werden, mit denen zu anderen Bereichen von Moodle oder gar zu anderen Websites navigiert werden könnte. Das bedeutet, dass die Kursnavigation, der Link zum Moodle-Profil des Benutzers, das Logout, der Link zur Homepage der Universität usw. deaktiviert bzw. ausgeblendet werden müssen. Nur die Quiz-Navigation (um zu anderen Fragen zu navigieren) und der Link &quot;Versuch beenden...&quot; sollten sichtbar sein.</li>
+            <li>Es muss sichergestellt sein, dass ein Quiz nur mit dem Safe Exam Browser durchgeführt werden kann. Beim Versuch, das Quiz in einem anderen Webbrowser zu öffnen, wird eine Fehlermeldung angezeigt.</li>
+            <li>Es wird geprüft, ob die legitimen SEB-Einstellungen oder optional die korrekte Version von SEB verwendet werden.</li>
+          </ol>
+
+          <p><strong>Seit Moodle 3.9 kann der Safe Exam Browser direkt in den Quiz-Einstellungen von Moodle konfiguriert werden.</strong> Die neue &quot;Deeper Integration&quot; ist <a href="https://moodle.org/plugins/quizaccess_seb" target="_blank">auch als Plugin für Moodle 3.7 und 3.8 verfügbar</a>. Verwenden Sie wenn möglich diese neue SEB-Unterstützung in Moodle. Einzelheiten finden Sie in der <a href="https://docs.moodle.org/39/en/Safe_Exam_Browser" target="_blank">offiziellen Moodle-Dokumentation</a>. Bitte beachten Sie, dass unser SEB-Support keine Moodle-spezifischen Fragen beantworten kann. Verwenden Sie dafür die <a href="https://docs.moodle.org/39/en/Main_page" target="_blank">Dokumentation auf moodle.org</a> und die <a href="https://moodle.org/course/" target="_blank">Foren der Moodle-Community</a>.</p>
+          <p>Nachfolgend die beiden älteren Möglichkeiten, die SEB-Unterstützung in Moodle zu aktivieren. Diese sind in aktuellen Moodle-Versionen nicht mehr verfügbar (oder nicht mehr sinnvoll):</p>
+          <ol>
+            <li>Aktivieren Sie die &quot;klassische&quot; SEB-Unterstützung in Moodle: <a href="https://docs.moodle.org/28/en/Safe_exam_browser" target="_blank">How to activate the SEB secure browser mode in a Moodle quiz</a>. Konfigurieren Sie anschliessend das Quiz unter <span class="quote">Administration / Quiz administration / Edit settings / Extra restrictions on attempts / Browser security / Require the use of Safe Exam Browser</span>. Diese Option verwendet nur eine einfache, nicht sehr sichere Prüfung des verwendeten Browsers. Das kann ausreichend sicher sein, wenn die Studierenden nur von zentral verwalteten Universitätscomputern in einem Computer- bzw. Prüfungsraum aus auf die Prüfung zugreifen können. Für andere Szenarien wie BYOD sollten Sie die zweite Möglichkeit verwenden.</li>
+            <li>Verwenden Sie in Moodle die Authentifizierung per <span class="quote">Browser Exam Key</span> für die sich verbindende SEB-Version und deren Einstellungen, indem Sie in Moodle das <a href="https://github.com/moodleou/moodle-quizaccess_safeexambrowser" target="_blank">Quiz-Access-Rule-Plugin</a> installieren. Zusätzlich müssen Sie die Hashcode-Zeichenfolge des Browser Exam Key in die Quiz-Einstellungen kopieren (<span class="quote">Administration / Quiz administration / Edit settings / Extra restrictions on attempts / Allowed browser keys</span>). Dieser Schlüssel wird von SEB erzeugt, wenn Sie die Einstellungen speichern, die Sie für die Prüfung verwenden möchten. Da dieser Schlüssel einen Hash (eine Prüfsumme) sowohl der gespeicherten Prüfungseinstellungen als auch der Code-Signatur der verwendeten SEB-Version enthält, müssen Sie unter Umständen mehrere Browser Exam Keys erzeugen und in die Moodle-Quiz-Einstellungen kopieren, zum Beispiel einen für die Windows-Version von SEB und einen für die Mac-Version. Alternativ können Sie anstelle des Browser Exam Key den <strong>Config Key</strong> verwenden. Der Config Key funktioniert grundsätzlich wie der Browser Exam Key, allerdings fliesst die SEB-Version nicht in den Hash ein. Auf diese Weise müssen Sie im besten Fall nur einen einzigen Schlüssel in Ihre Moodle-Einstellungen kopieren, selbst wenn Sie verschiedene Versionen von SEB (z.B. Mac/Windows) verwenden.</li>
+          </ol>
+
+          <p>Manchmal funktioniert das Ausblenden der Kursnavigation, des Links zum Moodle-Profil des Benutzers, des Logouts usw. nicht wie erwartet, weil <span class="red">einige benutzerdefinierte Moodle-Themes den sicheren Browsermodus von Moodle nicht korrekt unterstützen: Sie zeigen Links an, mit denen Studierende das Quiz während einer Prüfung verlassen können.</span> Wenn dies nur mit Ihrem angepassten Theme und nicht mit dem Standard-Theme von Moodle geschieht, ist Ihr Theme nicht korrekt implementiert. In diesem Fall sollten Sie das Problem in Ihrem benutzerdefinierten Moodle-Theme beheben. Sie können auch URL-Filterregeln in der SEB-Konfiguration erstellen, um nur den Zugriff auf die Prüfung und auf keine anderen Teile von Moodle zu erlauben. Dies ist jedoch nicht trivial, und wir können Ihnen dafür keinen Support anbieten.</p>
+          <p>Weitere Informationen und Hilfe finden Sie allenfalls in den Diskussionsforen von <a href="https://sourceforge.net/p/seb/discussion/" target="_blank">SEB</a> und <a href="https://moodle.org/mod/forum/view.php?id=737" target="_blank">Moodle</a>.</p>
+
+          <h4 class="seb-section-header sebnavbar-link" id="ILIAS">
+            <a class="anchorjs-link" href="#ILIAS"></a>
+            SEB mit ILIAS verwenden
+          </h4>
+
+          <p>Informationen zur Installation des ILIAS-Plugins für die SEB-Unterstützung finden Sie <a href="https://github.com/hrz-unimr/Ilias.SEBPlugin" target="_blank">hier</a>.</p>
+
+          <p>Bitte beachten Sie, dass die Unterstützung für den Safe Exam Browser in ILIAS derzeit nur für einzelne Rollen einer ganzen Installation eingeschaltet werden kann, nicht für eine einzelne Prüfung bzw. einen einzelnen Kurs.</p>
+
+          <h4 class="seb-section-header sebnavbar-link" id="OpenOlat">
+            <a class="anchorjs-link" href="#OpenOlat"></a>
+            SEB mit OpenOlat verwenden
+          </h4>
+
+          <p>Mit dem Release 10.2 wurde OpenOlat standardmässig um einen Prüfungsmodus erweitert. Der Prüfungsmodus erlaubt es Kursautoren, die Funktionalität von und den Zugriff auf OpenOlat-Kurse für Prüfungssituationen einzuschränken. Eine Prüfungssituation ist dabei nicht auf Online-Tests beschränkt: Auch IMS-QTI-2.1-Assessments, SCORM-Module, externe LTI-1.1- oder LTI-1.3-Tools und alle anderen OpenOlat-Kursbausteine können für eine solche Prüfungssituation konfiguriert werden.</p>
+
+          <p>Eines der vielen Sicherheitsmerkmale ist die erzwungene Verwendung des Safe Exam Browser. Eine Prüfungssituation kann mit mehreren <a href="win_usermanual_de.html#ExamPane">Browser Exam Keys</a> konfiguriert werden. Ab Version 16.2 unterstützt OpenOlat alternativ die native Konfiguration von SEB innerhalb von OpenOlat mithilfe des <a href="https://safeexambrowser.org/developer/seb-config-key.html">Config-Key</a>-Mechanismus, was die Konfiguration und Verwendung von SEB sowohl für Administratoren als auch für Benutzer stark vereinfacht.</p>
+
+          <p>Beim Starten einer geschützten Prüfung werden den Benutzern direkt die Konfigurationsdatei sowie – falls SEB noch nicht installiert ist – der SEB-Download angeboten. Auch die Quit-Link-Funktion ist vollständig in die Benutzerführung integriert und wird vom Autor mit einem einzigen Klick aktiviert. Bei Verwendung des Moduls für die Lektionen- und Absenzenverwaltung können Lehrpersonen reguläre Lektionen mit einem einzigen Klick in SEB-geschützte Prüfungen umwandeln.</p>
+
+          <p>Um den Prüfungsmodus zusammen mit dem Safe Exam Browser zu verwenden, muss keine zusätzliche Software installiert werden. Das Modul ist vollständig integriert und in jeder OpenOlat-Installation einsatzbereit. Der Prüfungsmodus wird global unter Administration -&gt; Module -&gt; Prüfungsmodus ein- bzw. ausgeschaltet. Innerhalb der Kurse erfolgt die Konfiguration im Kursmenü.</p>
+
+          <p><a href="https://docs.openolat.org/manual_user/e-assessment/Assessment_mode/" target="_blank">Weitere Informationen und ein Video-Tutorial zum Prüfungsmodus</a>.<br />
+          </p>
+
+          <p><a href="http://www.openolat.org" target="_blank">Weitere Informationen zu OpenOlat</a>.</p>
+
+        </div>
+        <!-- / Document Section -->
+
+        <!-- Document Section -->
+        <div class="bs-docs-section">
+
+          <h3 class="page-header sebnavbar-link" id="download">
+            <a class="anchorjs-link" href="#download"></a>
+            Download/Installation
+          </h3>
+
+          <p>Das Installationsprogramm von SEB für Windows (welches auch das SEB-Konfigurationswerkzeug für Windows enthält) können Sie <a href="../download_de.html#Windows">auf unserer Download-Seite</a> herunterladen. Starten Sie einfach <span class="path">SEB_xxx_SetupBundle.exe</span> und folgen Sie den Schritten des Installationsprogramms. Wenn Sie ein MSI-Paket benötigen, um SEB mit einem Deployment-System zu installieren, finden Sie diese Pakete neben dem Setup-Bundle auf unseren offiziellen Download-Mirrors (siehe Link oben). <span class="red"><strong>WICHTIG: Bitte beachten Sie, dass Sie bei Verwendung der MSI-Pakete die benötigten Laufzeit-Abhängigkeiten manuell installieren müssen!</strong></span></p>
+          <p>SEB für Windows mit der ausführbaren Datei der Hauptanwendung <span class="path">SafeExamBrowser.exe</span> und dem Konfigurationswerkzeug <span class="path">SebWindowsConfig.exe</span> wird im SEB-Anwendungsordner <span class="path">SafeExamBrowser</span> abgelegt, der im Standard-Programmordner Ihres Computers installiert wird (üblicherweise <span class="path">C:\Program Files</span> oder <span class="path">C:\Program Files (x86)</span>, je nachdem, ob Sie eine 32-Bit- oder 64-Bit-Maschine haben). Zudem wird ein Programmeintrag <span class="path">Safe Exam Browser</span> in Ihrem Startmenü angelegt.</p>
+          <p><strong>Aktualisieren:</strong> In den meisten Fällen können Sie einfach das Installationsprogramm der neuen SEB-Version ausführen; es aktualisiert automatisch von der bisherigen auf die neue Version. Die Client-Konfiguration (siehe unten) wird weder entfernt noch ersetzt, da sie mit jeder neuen SEB-Version kompatibel ist. Falls Sie eine deutlich ältere SEB-Version verwendet haben (2.1.x, insbesondere 2.1 oder älter) oder die ältere SEB-Installation beschädigt wurde, sollten Sie die alte SEB-Version über die <em>Windows-Systemsteuerung</em> (bzw. über <em>Einstellungen - Apps &amp; Features</em>) deinstallieren. Da der <em>Windows Installer</em> üblicherweise einige Dateien zurücklässt, sollten Sie anschliessend das SEB-Anwendungsverzeichnis in <span class="path">C:\Program Files (x86)</span>\ manuell löschen <strong>(WICHTIG: Immer ZUERST DEINSTALLIEREN, dann löschen)</strong>. Installieren Sie danach die neue SEB-Version.</p>
+          <p><strong>Deinstallieren:</strong> Verwenden Sie die <em>Windows-Systemsteuerung</em> (bzw. Einstellungen - Apps &amp; Features), um SEB zu deinstallieren. Da der <em>Windows Installer</em> üblicherweise einige Dateien zurücklässt, können Sie das SEB-Anwendungsverzeichnis in <span class="path">C:\Program Files (x86)</span>\ manuell löschen <strong>(WICHTIG: Immer ZUERST DEINSTALLIEREN, dann löschen)</strong>. Wenn die Deinstallation über die <em>Windows-Systemsteuerung</em> nicht funktioniert, können Sie versuchen, das Installationsprogramm genau derjenigen SEB-Version zu verwenden, die Sie installiert hatten (<a href="../support_de.html">kontaktieren Sie uns</a>, falls Sie diese Version des Installationsprogramms nicht mehr haben und sie nicht mehr zum Download verfügbar ist). Starten Sie es einfach und wählen Sie die Option zum Entfernen/Deinstallieren. Wenn auch dies nicht funktioniert, ist Ihr Windows-System beschädigt. SEB verwendet zum Installieren und Deinstallieren die Standardverfahren des <em>Windows Installer</em>, und diese können in manchen Fällen fehlschlagen, was nicht mit SEB selbst zusammenhängt. Sie können auch die Verzeichnisse <span class="path">C:\Users\&lt;username&gt;\AppData\Roaming\SafeExamBrowser\</span> (Pfad mit Windows-Pfadvariablen: <span class="path">%APPDATA%\SafeExamBrowser\</span>) und <span class="path">C:\Users\&lt;username&gt;\AppData\Local\SafeExamBrowser\</span> (Pfad mit Windows-Pfadvariablen: <span class="path">%LocalAppData%\SafeExamBrowser\</span>) entfernen, in denen die Client-Konfigurationsdatei, temporäre Dateien, Protokolldaten und die Dateien der Browser-Sitzung gespeichert werden.</p>
+        </div>
+        <!-- / Document Section -->
+
+        <!-- Document Section -->
+        <div class="bs-docs-section">
+
+          <h3 class="page-header sebnavbar-link" id="starting">
+            <a class="anchorjs-link" href="#starting"></a>
+          SEB starten und beenden </h3>
+
+          <p>Wenn Sie SEB starten, werden alle aktuell laufenden Anwendungen, die Windows-Taskleiste und der Desktop ausgeblendet. Auf dem Hauptbildschirm öffnet SEB sein Webbrowser-Fenster, das den ganzen Bildschirm ausfüllt (optional kann das Browserfenster in der Grösse verändert und verschoben oder in den Vollbildmodus geschaltet werden). SEB öffnet die Webseite der voreingestellten Start-URL, was einige Sekunden dauern kann. Solange Sie keine andere <span class="quote">Start URL</span> festlegen (siehe <a href="#configuration">Konfiguration</a>), öffnet SEB für Windows standardmässig <a href="https://safeexambrowser.org/start/" target="_blank">diese Seite</a> mit ersten Anweisungen.</p>
+          <p>Standardmässig erlaubt SEB keine Navigationsschaltflächen; sie können jedoch über die Konfiguration aktiviert werden. Um die aktuelle Seite neu zu laden, können die optionale Neu-laden-Schaltfläche in der SEB-Taskleiste, die Browser-Symbolleiste (falls aktiviert) oder die Taste <strong>F5</strong> verwendet werden.</p>
+
+          <p>Um SEB zu beenden (mit den Standardeinstellungen), drücken Sie einfach die Schaltfläche <span class="quote">Quit</span> in der SEB-Taskleiste oder die Tastenkombination <span class="quote">Ctrl+Q</span>. Das Beenden von SEB kann optional ausgeschaltet oder mit einem Passwort geschützt werden. Wenn SEB beendet wird, werden die Anwendungen, die vor dem Start liefen, wieder eingeblendet (sofern die Einstellungen nicht das Beenden dieser Anwendungen erzwungen haben).</p>
+
+        </div>
+        <!-- / Document Section -->
+
+        <!-- Document Section -->
+        <div class="bs-docs-section">
+
+          <h3 class="page-header sebnavbar-link" id="configuration">
+            <a class="anchorjs-link" href="#configuration"></a>
+          Konfiguration von SEB </h3>
+
+          <p>SEB für Windows wird mit einem Konfigurationswerkzeug geliefert, das zum Konfigurieren von SEB verwendet werden sollte. Sie finden <span class="path">SEBConfigTool.exe </span>im Windows-Startmenü oder im SEB-Anwendungsordner <span class="path">SafeExamBrowser</span>, der sich im Standard-Programmordner Ihres Computers befindet (üblicherweise <span class="path">C:\Program Files</span> oder <span class="path">C:\Program Files (x86)</span>, je nachdem, ob Sie eine 32-Bit- oder 64-Bit-Maschine haben).</p>
+
+          <p>Im Fenster des SEB-Konfigurationswerkzeugs sind die Einstellungen in mehrere Reiter gruppiert. Dort können Sie die nachfolgend beschriebenen Parameter festlegen.</p>
+
+          <ul class="seblist">
+            <li>Im Reiter <span class="quote">General</span> finden Sie grundlegende Einstellungen wie die URL, die SEB beim Start öffnet, sowie die Passwörter, um eine Konfigurationsdatei zum Bearbeiten zu öffnen und um SEB zu beenden bzw. neu zu starten. Wenn Sie SEB zum ersten Mal verwenden, müssen Sie möglicherweise nur diese allgemeinen Einstellungen ändern, da die Standardwerte aller anderen Einstellungen jeweils der &quot;sichereren&quot; Variante entsprechen sollten.</li>
+            <li><span class="quote">Config File</span> enthält Angaben zur Verschlüsselung der <span class="quote">.seb</span>-Konfigurationsdateien von SEB sowie alle Funktionen zum Öffnen, Speichern, Zurücksetzen, Duplizieren und Anwenden von Einstellungen. Diese Befehle sind auch über die Menüleiste oberhalb der Reiterleiste erreichbar.</li>
+            <li><span class="quote">User Interface</span> enthält allgemeine Einstellungen zur Benutzeroberfläche von SEB;</li>
+            <li><span class="quote">Browser</span> alle Detaileinstellungen für den in SEB eingebauten Webbrowser.</li>
+            <li><span class="quote">Down/Uploads</span> betrifft das Herunter- und Hochladen von Dateien;</li>
+            <li><span class="quote">Exam</span> regelt die Anbindung an Prüfungssysteme und prüfungsspezifische Einstellungen.</li>
+            <li><span class="quote">Application</span> dient der Verwaltung von erlaubten und verbotenen Prozessen;</li>
+            <li><span class="quote">Network</span> betrifft den URL-Filter, Zertifikate und Proxys;</li>
+            <li><span class="quote">Security</span> enthält Detaileinstellungen dazu, wie SEB sicherheitsrelevante Systemfunktionen sperrt.</li>
+            <li><span class="quote">Registry</span> erlaubt es, die Optionen des mit Ctrl-Alt-Del aufgerufenen Windows-Sicherheits-Bildschirms sowie eine Option für die Verwendung von VMware Horizon View zu steuern, während SEB läuft.</li>
+            <li><span class="quote">Hooked Keys</span> steuert das Blockieren von Tasten- und Mausbefehlen.</li>
+          </ul>
+
+          <h4 class="seb-section-header sebnavbar-link" id="GeneralPane">
+            <a class="anchorjs-link" href="#GeneralPane"></a>
+            Einstellungen im Reiter General
+          </h4>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_01_General.png" />
+
+           <ul class="seblist">
+            <li><span class="quote">Start URL</span>: Vollständige URL (beginnend mit http:// oder https://) der Seite, die beim Start von SEB geöffnet wird.</li>
+            <li><span class="quote">Administrator password</span>: Passwort, das benötigt wird, um eine Konfigurationsdatei im Konfigurationswerkzeug zum Bearbeiten zu öffnen. Sie sollten ein Administrator-Passwort setzen, wenn Sie nicht möchten, dass jemand, der die Verschlüsselungs-Zugangsdaten kennt, eine <span class="quote">.seb</span>-Konfigurationsdatei öffnen und untersuchen kann (zum Beispiel nach einer Prüfung). <br />
+              <strong>Wenn Sie für Prüfungen auch SEB-Clients für macOS oder iOS einsetzen, sollten Sie unbedingt ein Administrator-Passwort setzen</strong>, da Studierende sonst das (in SEB für macOS/iOS eingebaute) Einstellungsfenster öffnen und während der Prüfung Einstellungen ändern könnten.</li>
+            <li><span class="quote">Confirm administrator password</span>: Geben Sie das Administrator-Passwort erneut ein. Solange es nicht mit dem im Feld darüber eingegebenen Administrator-Passwort übereinstimmt, wird darunter <span class="quote">&quot;Please enter correct confirm password</span>&quot; angezeigt, und Sie können die Konfigurationsdatei nicht speichern.</li>
+            <li><span class="quote">Allow user to quit SEB</span>: Wenn ausgewählt, können Benutzer SEB mit der <strong>Quit-Schaltfläche</strong> in der SEB-Taskleiste, durch Drücken der Tasten <strong>Ctrl-Q</strong> oder durch Klicken auf die <strong>Schliessen-Schaltfläche</strong> des <strong>Hauptbrowserfensters</strong> (desjenigen, das die Prüfung anzeigt) beenden. Andernfalls bleibt nur, den Computer herunterzufahren oder neu zu starten. In einem Computerraum einer Universität oder Schule könnten Sie zum Beispiel nach einer Prüfung alle Computer mit einem Werkzeug herunterfahren oder neu starten und den Studierenden deshalb gar nicht erlauben, SEB selbst zu beenden. <strong>Diese Einstellung hat keinen Einfluss auf einen Quit-Link</strong> (sofern einer gesetzt ist, siehe <a href="win_usermanual_de.html#ExamPane">Reiter Exam</a>).</li>
+            <li><span class="quote">Quit/unlock password</span>: Dieses Passwort wird abgefragt, wenn Benutzer versuchen, SEB mit der Quit-Schaltfläche, mit <span class="quote">Ctrl-Q</span> oder mit der roten Schliessen-Schaltfläche im Hauptbrowserfenster (falls nicht im Vollbildmodus) zu beenden. Ist kein Beenden-Passwort gesetzt, fragt SEB lediglich &quot;Are you sure you want to quit SEB?&quot; bzw. ob SEB wirklich beendet werden soll. Bei Verwendung eines <strong>Quit-Links</strong> wird das Passwort nicht abgefragt.<br />
+            Dieses Passwort wird auch abgefragt, wenn die <span class="quote">Schaltfläche zum Neustarten der Prüfung</span> verwendet wird (falls sie aktiviert und als passwortgeschützt konfiguriert ist, siehe <a href="win_usermanual_de.html#ExamPane">Reiter Exam</a>).</li>
+            <li><span class="quote">Confirm quit/unlock password</span>: Geben Sie das Beenden-Passwort erneut ein. Solange es nicht mit dem im Feld darüber eingegebenen Beenden-/Entsperr-Passwort übereinstimmt, wird darunter <span class="quote">&quot;Please enter correct confirm password</span>&quot; angezeigt, und Sie können die Einstellungen nicht speichern.</li>
+           </ul>
+
+          <h4 class="seb-section-header sebnavbar-link" id="ConfigFilePane">
+            <a class="anchorjs-link" href="#ConfigFilePane"></a>
+            Einstellungen im Reiter Config File
+          </h4>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_02_ConfigFile.png" />
+
+          <ul class="seblist">
+            <li><span class="quote">Use SEB settings file for ... starting an exam</span>: <span class="red">Eine mit dieser Option gespeicherte Konfigurationsdatei startet die Prüfung</span> mit den entsprechenden Einstellungen, ändert aber die lokalen SEB-Einstellungen nicht.</li>
+          </ul>
+          <ul class="seblist">
+            <li><span class="quote">Use SEB settings file for ... configuring a client</span>: <span class="red">Eine mit dieser Option gespeicherte SEB-Einstellungsdatei wird verwendet, um die dauerhaften Einstellungen eines SEB-Clients zu ändern</span>. Das bedeutet: Wenn SEB das nächste Mal durch einen Doppelklick auf seine Desktop-Verknüpfung (oder durch Öffnen von SafeExamBrowser.exe im Programmordner) gestartet wird, verwendet er diese Einstellungen. <strong>Üblicherweise sollten Sie die Datei mit demselben Passwort verschlüsseln, das auf dem SEB-Client als Administrator-Passwort gesetzt ist, oder mit keinem, falls auf dem SEB-Client noch kein Administrator-Passwort gesetzt ist</strong> (ein leeres Passwort erspart es den Benutzern, beim blossen Starten von SEB ein Passwort eingeben zu müssen – es sei denn, Sie wünschen genau dies, um zu verhindern, dass SEB unbeabsichtigt gestartet wird, zum Beispiel in einem Computerraum, wenn gerade keine Prüfung stattfindet).<br />
+              Wird diese <span class="quote">.seb</span>-Datei geöffnet, zum Beispiel durch einen Doppelklick im Windows-Explorer, dann wird SEB gestartet, und die Einstellungen aus dieser Datei werden in die Datei <span class="path">SebClientSettings.seb</span> kopiert, die im versteckten Ordner <span class="quote">Application Data</span> des aktuellen Benutzers liegt (genauer Pfad siehe unten). <br />
+              <br />
+              <span class="red">Sie können diese Datei auch manuell oder mit einem Deployment-System in eines der folgenden Verzeichnisse kopieren</span>:
+              <pre><p><span class="path">C:\ProgramData\SafeExamBrowser\</span><br />Genauer Pfad mit Windows-Pfadvariablen:<br /><span class="path">%PROGRAMDATA%\SafeExamBrowser\SebClientSettings.seb</span></p></pre>
+              (gültig für alle Benutzer eines Computers, nur mit Administratorrechten beschreibbar, hat erste Priorität)<br />
+              <br />
+              <pre><p><span class="path">C:\Users\&lt;username&gt;\AppData\Roaming\SafeExamBrowser\</span><br />Genauer Pfad mit Windows-Pfadvariablen:<br /><span class="path">%APPDATA%\SafeExamBrowser\SebClientSettings.seb</span></p></pre>
+              (mit Benutzerrechten beschreibbar, zweite Priorität)
+            </li>
+            <li>
+              <p><strong>Bitte beachten Sie:</strong> Auf einem verwalteten Prüfungscomputer sollten Sie die Standarddatei mit den Client-Einstellungen <span class="path">SebClientSettings.seb</span> wahrscheinlich in das Verzeichnis <strong class="path">\ProgramData\SafeExamBrowser\</strong> kopieren. Existiert an diesem Ort eine solche Datei, wird sie von SEB mit erster Priorität gelesen, und eine weitere Datei im Ordner <span class="quote">Local Application Data</span> des aktuellen Benutzers wird ignoriert. Da das PROGRAMDATA-Verzeichnis üblicherweise nur mit Administratorrechten beschreibbar ist, können normale Benutzer die Standardeinstellungen des Prüfungscomputers nicht ändern, was auf einem verwalteten Computer erwünscht ist. <br>
+              <strong>Sie sollten eine Client-Einstellungsdatei <span class="path">SebClientSettings.seb</span> im Verzeichnis <span class="path">\ProgramData\SafeExamBrowser\</span> nur auf ausgerollten Prüfungs-Client-Maschinen verwenden, nicht auf Ihrer Administrations-Arbeitsstation, da SEB sonst alle lokalen Client-Einstellungen ignoriert, die Sie im Konfigurationswerkzeug konfigurieren </strong>(&quot;Use Current Settings to Configure Client&quot;, &quot;Revert Settings to Local Client Settings&quot; und &quot;Apply and Restart SEB&quot; funktionieren dann nicht wie erwartet, siehe auch unten)<strong>!</strong></p>
+            </li>
+            <li><span class="quote">Allow to open preferences window on client</span> (nur Mac): Üblicherweise sollten Sie das Einstellungsfenster auf Prüfungs-Clients deaktivieren, ausser zur Fehlersuche.</li>
+            <li><span class="quote">Choose identity to be used for encrypting SEB settings file ...</span> In diesem Popup-Menü werden alle Identitäten (X.509-Zertifikate mit öffentlichem RSA-Schlüssel und zugehörigem privatem Schlüssel) aus dem Windows-Zertifikatspeicher (abgelegt unter <strong>Current User/Personal</strong> und <strong>Current User/Trusted People</strong>) aufgelistet, die zum Ver- und Entschlüsseln verwendet werden können. Installieren Sie diese Identität auf Ihren SEB-Clients, dann können diese <span class="quote">.seb</span>-Dateien entschlüsseln, die mit diesem Zertifikat/Schlüssel verschlüsselt wurden. Sie können Identitäten auch bestimmten Computern in einer Netzwerkzone über das LAN zur Verfügung stellen, ohne sie physisch auf den Prüfungs-Clients abzulegen (fragen Sie dazu Ihre Windows-Netzwerkadministratoren). Identitäten können auf Client-Computern mit Deployment-Systemen installiert werden oder indem sie in eine <span class="quote">.seb</span>-Konfigurationsdatei zum Konfigurieren des Clients eingebettet werden (siehe Reiter <a href="win_usermanual_de.html#NetworkPaneCertificatesSection">Network / Certificates</a>). <strong>Werden die Identitätszertifikate unter Local Machine/Trusted People installiert, stehen sie allen Benutzern dieser Maschine zur Verfügung</strong> (da Windows sie allen Benutzern in deren Speicher Current User/Trusted People bereitstellt).</li>
+            <li><span class="quote">Use old asymmetric-only encryption (for SEB &lt; 2.2)</span>: Seit SEB 2.2 kann für identitätsverschlüsselte Konfigurationsdateien ein neues Verschlüsselungsverfahren verwendet werden, mit dem sich umfangreiche Einstellungen viel schneller entschlüsseln lassen. Dies ist besonders wichtig, wenn Sie grosse zusätzliche Ressourcen in Konfigurationsdateien einbetten. Müssen Sie jedoch Konfigurationsdateien speichern, die mit früheren SEB-Versionen kompatibel sind (vor 2.2, auch aktuelle macOS-Versionen von SEB), sollten Sie diese Einstellung verwenden.</li>
+            <li><span class="quote">Settings password</span>: Passwort zum Entschlüsseln der Einstellungsdatei. Ist eines gesetzt, wird es abgefragt, wenn SEB die Einstellungen liest. <span class="red"><strong>Lokale Client-Einstellungen</strong></span><strong> (auf jedem Prüfungs-Client an einem der beiden möglichen Standardpfade gespeichert, siehe oben) <span class="red">sollten mit der Option &quot;Use SEB settings file for ... configuring a client&quot; gespeichert werden, damit Sie (und die Prüfungsteilnehmenden beim Starten von SEB) kein Einstellungs-Passwort eingeben müssen</span>.</strong> In diesem Fall wird zum Verschlüsseln dieser Einstellungen ein Standardpasswort verwendet. Das ist nicht besonders sicher, aber Sie sollten in den lokalen Client-Einstellungen ohnehin keine wirklich geheimen Informationen speichern (wie kritische Administrator- und Beenden-Passwörter oder eine geheime Prüfungs-URL). Dafür sollten Sie separate Einstellungsdateien verwenden, die mit der Option <span class="quote">&quot;Use SEB settings file for ... starting an exam</span>&quot; gespeichert wurden.</li>
+            <li><span class="quote">Confirm settings password</span>: Geben Sie das Einstellungs-Passwort erneut ein.</li>
+          </ul>
+          <p><span class="quote">Config File Editing</span></p>
+          <ul>
+            <li><span class="quote">Open Settings... </span>Lässt Sie eine <span class="quote">.seb</span>-Einstellungsdatei auswählen, die in den Speicher geladen wird, sodass Sie die Einstellungen bearbeiten können.</li>
+            <li><span class="quote">Save Settings (As...)</span> Speichert die SEB-Einstellungen unter demselben Dateinamen bzw. lässt Sie Dateinamen und Speicherort der SEB-Einstellungsdatei wählen. Sie müssen entweder ein Passwort eingeben oder eine kryptografische Identität wählen, mit der die SEB-Einstellungsdatei verschlüsselt wird. Verwenden Sie die gespeicherte, verschlüsselte Einstellungsdatei je nach gewählter Option <span class="quote">Use SEB settings file for ...</span> entweder, um die Prüfung in SEB zu starten, oder um die lokalen Einstellungen eines SEB-Clients zu ändern.</li>
+          </ul>
+          <p class="quote">Revert Settings to…</p>
+          <ul class="seblist">
+            <li><span class="quote">Default Settings</span>: Nach Bestätigung durch den Benutzer werden die Einstellungen auf die Standardeinstellungen zurückgesetzt. <span class="quote">Die Optionen der Standardeinstellungen sind grundsätzlich auf einen sicheren, möglichst gängigen Wert gesetzt. In der Regel können Sie also mit den Standardeinstellungen beginnen und nur diejenigen Optionen anpassen, die Sie für Ihr Prüfungsszenario benötigen.</span></li>
+            <li><span class="quote">Local Client Settings</span>: Nach Bestätigung durch den Benutzer wird auf die lokalen Client-Einstellungen zurückgesetzt.</li>
+            <li><span class="quote">Last Saved</span>: Nach Bestätigung durch den Benutzer werden die Einstellungen auf den zuletzt gespeicherten oder geladenen Stand zurückgesetzt.</li>
+          </ul>
+          <p class="quote">Use Current Settings to…</p>
+          <ul class="seblist">
+            <li><span class="quote">Edit Duplicate</span>: Erstellt ein Duplikat der aktuellen Einstellungen und fährt mit der Bearbeitung des Duplikats fort.</li>
+            <li><span class="quote">Configure Client</span>: Konfiguriert den Client mit den Einstellungen aus der <span class="quote">.seb</span>-Datei, die gerade bearbeitet wird (wobei die aktuellen lokalen Client-Einstellungen überschrieben werden); anschliessend wechselt SEB zur Bearbeitung der lokalen Client-Einstellungen.</li>
+
+          </ul>
+
+          <h4 class="seb-section-header sebnavbar-link" id="AppearancePane">
+            <a class="anchorjs-link" href="#AppearancePane"></a>
+              Einstellungen im Reiter User Interface
+          </h4>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_03_UserInterface.png" />
+
+          <span class="quote">Browser view mode</span>
+          <ul>
+            <li><span class="quote">Use browser window</span>: Verwendet für den SEB-Browser ein Fenster, das skaliert und verschoben werden kann – falls vorhanden auch auf einen anderen Bildschirm. Ein Vorteil eines Browserfensters: Auf einem grossen Breitbildschirm sind manche Webseiten nicht ergonomisch lesbar. Mit dem skalierbaren Browserfenster können Sie die Breite der angezeigten Webseiten anpassen.</li>
+          </ul>
+          <ul class="seblist">
+            <li><span class="quote">Use full screen mode</span>: Zeigt den SEB-Browser im Vollbildmodus an. Der Vollbildmodus sollte hauptsächlich mit Prüfungssystemen verwendet werden, die alles in einem Hauptfenster anzeigen und keine Zusatzfenster öffnen: Öffnet sich eine Webseite in einem neuen Fenster, wird dieses hinter dem bildschirmfüllenden Hauptbrowserfenster verborgen, sobald der Benutzer in das Hauptfenster klickt. Seit SEB 2.1 können Sie einzelne Fenster über die SEB-Taskleiste (Klick auf das SEB-Symbol) oder mit Alt-Tab erreichen.</li>
+            <li><span class="quote">Touch optimized</span>: Aktiviert den für Touch-Bedienung optimierten Modus für Windows-Tablet-Computer (für Windows 8.1 und 10). <strong>In aktuellen Versionen von Windows 10 müssen Sie zusätzlich den &quot;Tabletmodus&quot; von Windows 10 aktivieren, bevor Sie SEB im Touch-optimierten Modus starten</strong>. Wählen Sie in der Windows-Taskleiste (neben Datum und Uhrzeit) das Symbol des <strong>Info-Centers</strong> und anschliessend <strong>Tabletmodus</strong>, um ihn einzuschalten. Die Windows-Bildschirmtastatur funktioniert nicht mit dem Kioskmodus Create New Desktop, weshalb Sie den Kioskmodus Disable Explorer Shell verwenden müssen.
+              <br>
+              <br>
+              Der Touch-optimierte Modus bietet folgende Funktionen:
+              <ul class="seblist">
+                <li>Grössere Schaltflächen in der SEB-Taskleiste</li>
+                <li>Touch-optimierte Meldungsfenster (Warnungen, Dialoge) mit grösseren Schaltflächen</li>
+                <li>Die Windows-Bildschirmtastatur wird angezeigt, wenn der Benutzer ein Textfeld auf einer Browserseite berührt oder wenn SEB zur Eingabe eines Passworts auffordert. Ist eine physische Tastatur angeschlossen, zeigt SEB die Bildschirmtastatur nicht an.</li>
+                <li>Neue Webseiten öffnen sich in bildschirmfüllenden &quot;Fenstern&quot;. Zwischen geöffneten Seiten wechseln Sie mit dem Popup-Menü zur Fensterauswahl, das durch Tippen auf das SEB-Symbol in der SEB-Taskleiste aufgerufen wird. Mit der Schliessen-Schaltfläche unterhalb jedes Fensters in dieser Fensterauswahl können Sie geöffnete bildschirmfüllende Browser-&quot;Fenster&quot; schliessen.</li>
+              </ul>
+            </li>
+
+          </ul>
+          <span class="quote">Main browser window size and position</span>
+          <ul>
+            <li>Sie können die Breite (<span class="quote">width</span>) und die Höhe (<span class="quote">height</span>) des SEB-Hauptbrowserfensters als absolute Pixelwerte oder als Prozentsatz der Bildschirmbreite bzw. -höhe festlegen. Sie können die Abmessungen (in Pixeln oder Prozentwerten) in das Textfeld eingeben oder einen der vordefinierten Werte im Dropdown-Menü auswählen.</li>
+            <li><span class="quote">Horizontal positioning</span>: Sie können wählen, wie das Fenster horizontal positioniert wird, wenn es nicht die ganze Bildschirmbreite ausfüllt: Left (links), Center (zentriert), Right (rechts).</li>
+          </ul>
+          <span class="quote">Browser Window Toolbar</span>
+          <ul>
+            <li><span class="quote">Enable browser window toolbar</span>: Legt fest, ob am oberen Rand des Browserfensters eine Symbolleiste angezeigt wird, mit einem Browser-Menü am rechten und einer Neu-laden-Schaltfläche am linken Ende. Die Einträge des Browser-Menüs können über die entsprechenden Optionen in diesem Reiter (<span class="quote">Enable zoom (Win/Mac)</span>, <span class="quote">Show developer tools in window menu (Win)</span>) oder im Reiter Browser (<span class="quote">Allow text search</span>) konfiguriert werden. Sie können die Symbolleiste auch so konfigurieren, dass sie Vor-/Zurück-Schaltflächen anzeigt, indem Sie die Navigation im Reiter Browser aktivieren. <br />Beachten Sie, dass die Browser-Symbolleiste auch angezeigt wird, wenn <span class="quote">Show reload button</span> aktiviert ist, da die Neu-laden-Schaltfläche von der Taskleiste in die Browser-Symbolleiste verschoben wurde (beide Optionen bewirken also im Wesentlichen dasselbe).<br />
+				Mit den folgenden Optionen lässt sich die Browser-Symbolleiste im Detail anpassen:
+				<ul>
+					<li> <span class="quote">Allow adress bar for main window (Win)</span>: Zeigt das Adressfeld des Browsers im Hauptfenster an. Dieses Feld ist, wenn es angezeigt wird, editierbar!
+					</li>
+					<li> <span class="quote">Allow adress bar for additional windows (Win)</span>: Zeigt das Adressfeld des Browsers in zusätzlichen Browserfenstern an (diese können im Reiter Browser erlaubt werden). Dieses Feld ist, wenn es angezeigt wird, editierbar!
+					</li>
+					<li> <span class="quote">Show developer tools in window menu (Win)</span>: Erlaubt (über das Menü des Browserfensters) den Zugriff auf die Webentwickler-Werkzeuge der integrierten Browser-Engine.
+					</li>
+					<li> <span class="quote">Hide toolbar as default (Mac)</span>: Nach dem Start von SEB ist die Symbolleiste des Browserfensters ausgeblendet. Benutzer können die Symbolleiste über das Menü Darstellung oder über das Kontextmenü der Titelleiste des Browserfensters einblenden.
+					</li>
+				</ul>
+            </li>
+            <li><span class="quote">Show menu bar (Mac)</span>: Die Menüleiste kann in SEB für macOS verwendet werden, um auf Menüleisten-Widgets zuzugreifen, etwa zum Wechseln der Tastaturbelegung, zum erneuten Verbinden mit einem WLAN usw.</li>
+          </ul>
+          <span class="quote">Taskbar / Dock / Side Menu</span>
+          <ul>
+            <li><span class="quote">Show taskbar / dock</span>: Wird üblicherweise verwendet, wenn Sie Drittapplikationen erlauben; diese werden als Symbole angezeigt. Ein Klick auf das Symbol einer Anwendung startet sie (falls sie noch nicht lief), bringt sie in den Vordergrund oder maximiert ihr Fenster, falls es zuvor minimiert war. Die Taskleiste ist nicht zwingend erforderlich; Benutzer können auch mit dem Task-Wechsler über die Tasten Alt-Tab zu Drittapplikationen wechseln. Beenden Benutzer jedoch eine Drittapplikation, können sie diese nur über ihr Symbol in der Taskleiste erneut starten (oder durch Öffnen einer in der Prüfung verlinkten Datei, die von dieser Anwendung geöffnet wird).</li>
+            <li><span class="quote">Show side menu</span>: Das Seitenmenü erscheint, falls aktiviert, am linken Rand des Desktops, wenn die Windows-Taste + A gedrückt wird (dieselbe Tastenkombination wie für das Info-Center von Windows). Erneutes Drücken dieser Tasten blendet das Seitenmenü wieder aus. Im Seitenmenü werden alle Optionen und Informationen der SEB-Taskleiste nochmals dargestellt. Wenn Sie für Ihr Browserfenster den maximalen vertikalen Platz benötigen, können Sie die SEB-Taskleiste vollständig deaktivieren und sich allein auf das Seitenmenü verlassen, das nur bei Bedarf erscheint.</li>
+            <li><span class="quote">Show Wi-Fi control</span>: Erlaubt es, sich erneut mit WLAN-Netzwerken zu verbinden, mit denen zuvor bereits eine Verbindung bestand.</li>
+            <li><span class="quote">Show reload button</span>: Diese Schaltfläche in der SEB-Taskleiste lädt die aktuelle Webseite neu. Zeigt eine Warnung an, falls dies im Reiter Browser so aktiviert ist. Beachten Sie, dass die Browser-Symbolleiste ebenfalls angezeigt wird, wenn diese Option aktiviert ist, selbst wenn die Option <span class="quote">Enable browser window toolbar</span> deaktiviert ist.</li>
+            <li><span class="quote">Show time</span>: Zeigt die aktuelle Uhrzeit in der SEB-Taskleiste an. Dies ist zum Beispiel hilfreich, wenn Sie persönliche Uhren in Prüfungen verbieten (wegen Smartwatches).</li>
+            <li><span class="quote">Show keyboard layout</span>: Zeigt die aktuelle Tastaturbelegung an und erlaubt den Wechsel zu anderen Tastaturbelegungen, die in Windows aktiviert wurden.</li>
+          </ul>
+          <span class="quote">Enable zoom (Win/Mac)</span>
+          <ul>
+            <li><span class="quote">Enable page zoom</span>: Der interne SEB-Browser kann mit cmd +/- oder mit den Befehlen im Menü Darstellung und den Schaltflächen in der Symbolleiste des Browserfensters gezoomt werden (Mac). Zusätzlich können auch Drittapplikationen mit Ctrl-Mausrad gezoomt werden (Win).</li>
+            <li><span class="quote">Enable text zoom</span>: Text in Browserfenstern kann mit Ctrl-Mausrad (Win) bzw. mit ctrl - cmd +/- oder mit den Befehlen im Menü Darstellung und den Schaltflächen in der Symbolleiste des Browserfensters (Mac) gezoomt werden.</li>
+          </ul>
+          <span class="quote">Audio Controls</span>
+          <ul>
+            <li><span class="quote">Show audio controls</span>: Zeigt in der SEB-Taskleiste das Audio-Symbol an, mit dem der Ton stummgeschaltet oder die Lautstärke geändert werden kann.</li>
+            <li><span class="quote">Mute audio on startup</span>: Schaltet den Ton anfänglich stumm (beim Start von SEB oder einer Prüfung).</li>
+            <li><span class="quote">Set initial audio volume</span>: Legt einen Anfangswert für die Lautstärke fest.</li>
+          </ul>
+          <span class="quote">Spell Checker </span>
+          <ul>
+            <li><span class="quote">Allow spell checking</span>: Die Rechtschreibprüfung im SEB-Browser unterstreicht falsch geschriebene Wörter und zeigt Wortvorschläge an (die rechte Maustaste muss dazu im Reiter Hooked Keys aktiviert sein).</li>
+            <li><span class="quote">Allow dictionary look up</span> (Mac): Erlaubt das Nachschlagen von Textelementen einer Webseite durch Tippen mit drei Fingern auf dem Trackpad oder mit ctrl-cmd-D.</li>
+          </ul>
+
+          <h4 class="seb-section-header sebnavbar-link" id="BrowserPane">
+            <a class="anchorjs-link" href="#BrowserPane"></a>Einstellungen im Reiter Browser
+          </h4>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_04_Browser.png" />
+          <p><span class="quote">Links requesting to be opened in a new browser window...</span>: Wählen Sie, wie SEB Links behandeln soll, die in einem neuen Browserfenster geöffnet werden möchten:</p>
+          <ul class="seblist">
+            <li><span class="quote">get generally blocked</span>: werden generell blockiert</li>
+            <li><span class="quote">open in same window</span>: werden im selben Fenster geöffnet</li>
+            <li><span class="quote">open in new window</span>: werden in einem neuen Fenster geöffnet</li>
+          </ul>
+          <p><span class="quote">Block when directing to a different server</span>: Hyperlinks, die auf einen anderen Host als denjenigen der aktuellen Seite verweisen, werden ignoriert.</p>
+
+          <p><span class="quote">New browser window size and position</span>: Sie können die Abmessungen (in Pixeln oder Prozentwerten) manuell in das Textfeld eingeben oder einen der vordefinierten Werte aus der Dropdown-Liste auswählen.</p>
+          <ul>
+            <li><span class="quote">Width</span>: Legt die Breite eines neuen Browserfensters in Prozent der aktuellen Bildschirmbreite oder in Pixeln fest.</li>
+            <li><span class="quote">Height</span>: Legt die Höhe eines neuen Browserfensters in Prozent der aktuellen Bildschirmhöhe oder in Pixeln fest.</li>
+            <li><span class="quote">Horizontal positioning</span>: Legt die horizontale Positionierung des neuen Fensters fest, falls es nicht bildschirmfüllend ist.</li>
+          </ul>
+          <p class="quote">Browser Security</p>
+          <ul>
+            <li><span class="quote">Allow text search</span>: Aktiviert die Suchfunktion im Browser-Menü, das sich in der Browser-Symbolleiste befindet. Diese Funktion setzt voraus, dass die Browser-Symbolleiste aktiviert ist.</li>
+            <li><span class="quote">Allow toolbar of internal PDF reader (Win)</span>: Beachten Sie, dass damit auch der Zugriff auf die Druck- und Download-Funktionen des PDF-Readers ermöglicht wird.</li>
+            <li><span class="quote">Delete cache when re-configuring or terminating SEB (Win)</span>: Diese Funktion verwirft sämtliche Sitzungsinformationen, wenn SEB neu konfiguriert oder neu gestartet wird. Diese Einstellung wirkt nur, wenn im Reiter Exam die Option <span class="quote">Clear browser session when ending ...</span> aktiviert ist.</li>
+          </ul>
+          <p class="quote">Restriction in Exam Windows / Restriction in Additional Windows</p>
+          <ul>
+            <li><span class="quote">Allow navigating back/forward in exam</span>: Das Deaktivieren der Navigation zu zuvor besuchten Seiten (mit Ctrl-Cursor links) erhöht die Sicherheit, da es möglich sein könnte, eine Prüfung zu verlassen, indem zu einer externen Startseite zurücknavigiert wird.</li>
+            <li><span class="quote">Allow navigating in additional windows</span>: Das Deaktivieren der Navigation zu zuvor besuchten Seiten (mit Ctrl-Cursor links) ist für zusätzliche Ressourcen und andere Inhalte, die sich in zusätzlichen Browserfenstern öffnen, möglicherweise nicht erwünscht; deshalb gibt es dafür diese separate Einstellung.</li>
+            <li><span class="quote">Allow reload in exam</span>: Mit dieser Einstellung können Sie das Neuladen vollständig deaktivieren (Neu-laden-Schaltfläche in der Taskleiste, Browser-Symbolleiste, seitliches Slider-Menü unter iOS, Tastenkürzel F5/cmd+R), da das Offline-Caching mancher E-Assessment-Systeme gestört werden könnte, wenn der Benutzer versucht, eine Seite ohne Internetverbindung neu zu laden.</li>
+            <li><span class="quote">Allow reload in additional windows</span>: Für zusätzliche Ressourcen und andere Inhalte, die sich in zusätzlichen Browserfenstern öffnen, kann das Neuladen mit dieser Einstellung separat aktiviert bzw. deaktiviert werden.</li>
+            <li><span class="quote">Show reload warning</span>: SEB zeigt eine Warnung an und bittet den Benutzer, das Neuladen des Hauptbrowserfensters mit der Prüfung zu bestätigen.</li>
+            <li><span class="quote">Show reload warning in additional windows</span>: Die Warnung beim Neuladen kann für zusätzliche Ressourcen und andere Inhalte, die sich in zusätzlichen Browserfenstern öffnen, separat aktiviert bzw. deaktiviert werden.</li>
+            <li><span class="quote">Show URL's</span>: Diese Einstellung steuert, ob bzw. wie die URL Ihrer Prüfungs-Webseite im Fenstertitel des Browsers angezeigt wird. Je nach Prüfungsszenario möchten Sie die URL möglicherweise geheim halten. <span class="red"><strong>WICHTIG: Diese Einstellung steuert auch, ob URLs im Anwendungsprotokoll protokolliert werden oder nicht!</strong></span></li>
+          </ul>
+          <p><span class="quote">Use SEB without browser window</span>: Wenn Sie für eine Prüfung eine andere Anwendung verwenden möchten und auf dem Prüfungs-Client keine Webinhalte anzeigen müssen, können Sie den SEB-Browser mit dieser Option ausschalten.</p>
+          <span class="quote">User Agent Settings</span>
+          <ul>
+            <li><span class="quote">User agent for desktop mode</span>: Erlaubt den Wechsel zwischen dem Standard- und einem benutzerdefinierten Browser-User-Agent-String für SEB für Windows im Desktop-Modus. SEB hängt seine Versionsnummer automatisch an den gewählten User-Agent-String an.</li>
+            <li><span class="quote">User agent (Mac)</span>: Erlaubt den Wechsel zwischen dem Standard- und einem benutzerdefinierten Browser-User-Agent-String in SEB für macOS im Desktop-Modus. Der Standard-String hängt von der installierten Safari-/WebKit-Version ab und kann sich deshalb zwischen Prüfungs-Clients unterscheiden. Auch SEB für macOS hängt seine Versionsnummer automatisch an den gewählten User-Agent-String an.</li>
+            <li><span class="quote">User agent for touch/tablet mode</span>: Erlaubt den Wechsel zwischen dem Standard-, einem iPad-ähnlichen und einem benutzerdefinierten Browser-User-Agent-String für SEB für Windows im Touch-optimierten Modus (auf Tablet-Computern). SEB hängt seine Versionsnummer automatisch an den gewählten User-Agent-String an.</li>
+            <li><span class="quote">Suffix to be added to any user agent</span>: Geben Sie hier eine Zeichenfolge ein, die an jeden User-Agent-String angehängt wird (unabhängig von den anderen User-Agent-Einstellungen).</li>
+          </ul>
+
+          <h4 class="seb-section-header sebnavbar-link" id="DownUploadsPane">
+            <a class="anchorjs-link" href="#DownUploadsPane"></a>
+            Einstellungen im Reiter Down/Uploads
+          </h4>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_05_DownUploads.png" />
+
+          <ul class="seblist">
+            <li><span class="quote">Allow downloading and uploading files</span>: Wird üblicherweise zusammen mit erlaubten Drittapplikationen verwendet, für die Sie Dateien zum Herunterladen bereitstellen möchten. Das Hochladen kann von SEB nur blockiert werden, wenn die Website Standard-Formularelemente verwendet (dies ist eine Einschränkung der verwendeten Firefox-Browser-Engine).</li>
+          </ul>
+          <ul class="seblist">
+            <li><span class="quote">Choose download / upload directory</span>: Wählen Sie mit dieser Schaltfläche, die einen Datei-/Verzeichnisauswahldialog anzeigt, das Download-Verzeichnis. Im Pfad, der anschliessend rechts neben der Schaltfläche angezeigt wird, ersetzt SEB Abschnitte automatisch durch eine Windows-Umgebungsvariable, sodass Pfade auf andere Computer übertragbar sind, beispielsweise mit einem anderen Benutzerkontonamen (wählen Sie zum Beispiel Ihren Ordner <span class="path">Documents</span>, wird der Pfad zu <span class="path">%USERPROFILE%\Documents</span>). Ein leerer Pfad bedeutet, dass SEB den Standardordner <span class="path">Download</span> des Benutzers verwendet.</li>
+            <li><span class="quote">Allow user to select custom download / upload directory</span>: Ist diese Option aktiviert, zeigt SEB beim Start eines Downloads einen einfachen Dialog an. Der Benutzer kann dann einen beliebigen Ordner des lokalen Dateisystems wählen.</li>
+            <li><span class="quote">Choose file to upload…</span> (nur Mac): SEB kann den Benutzer die hochzuladende Datei manuell wählen lassen (wie üblich) oder automatisch dieselbe Datei wählen, die zuvor heruntergeladen wurde. Für die Wahl der hochzuladenden Datei gibt es drei mögliche Richtlinien:
+              <ul class="seblist">
+                <li><span class="quote">manually with file requester</span>: manuell mit einem Dateiauswahldialog.</li>
+                <li><span class="quote">by attempting to upload same file downloaded before</span>: Wird die Datei nicht gefunden, wird ein Dateiauswahldialog angezeigt, und der Benutzer kann manuell eine andere Datei wählen.</li>
+                <li><span class="quote">by only allowing to upload the same file downloaded before</span>: Wird die Datei nicht gefunden, wird eine Fehlermeldung angezeigt. Diese Einstellung kann zusätzliche Sicherheit bringen, da nur Dateien hochgeladen werden können, die zuvor heruntergeladen wurden (in derselben Browser-Sitzung, also seit dem Start von SEB). Wurden mehrere Dateien heruntergeladen, wählt ein Druck auf die Schaltfläche <span class="quote">choose file</span> (oder ähnlich benannt) im Browserfenster zuerst die zuletzt heruntergeladene Datei; mehrmaliges Drücken der Schaltfläche geht der Reihe nach alle in dieser Sitzung heruntergeladenen Dateien durch.</li>
+              </ul>
+            </li>
+            <li><span class="quote">Download and open PDF files instead of displaying them inline</span>: PDF-Dateien werden nicht von SEB angezeigt, sondern heruntergeladen und geöffnet (üblicherweise mit Vorschau oder Adobe Acrobat). Diese Option ist nützlich, wenn Sie <span class="quote">den Wechsel zu Drittapplikationen erlauben</span> und z.B. PDF-Formulare verwenden möchten, die von den Prüfungsteilnehmenden/Benutzern ausgefüllt werden müssen.</li>
+            <li><span class="quote">Allow using Acrobat Reader PDF plugin (insecure! Mac only)</span>: Das Browser-Plugin von Adobe Acrobat Reader sollte nur auf abgesicherten, verwalteten Mac-Computern verwendet werden, da es den Zugriff auf das Dateisystem und auf Cloud-Dienste ermöglicht.</li>
+            <li><span class="quote">Download and open SEB config files</span>: Steuert, ob *.seb-Konfigurationsdateien heruntergeladen und geöffnet werden (unabhängig davon, ob das Herunterladen und Öffnen anderer Dateitypen erlaubt ist) und ob SEB durch Öffnen von seb(s)://*-Konfigurationslinks oder SEB-Konfigurationsdateien gestartet werden kann. Diese Option steuert im Wesentlichen, ob eine bereits laufende SEB-Instanz mit einer anderen SEB-Konfiguration neu konfiguriert bzw. neu gestartet werden kann. Hat die bereits laufende SEB-Instanz eine abgesicherte Konfiguration, gilt zusätzlich die Option <strong>Allow to reconfigure secure/exam session</strong> im Reiter <strong>Exam</strong>!</li>
+          </ul>
+
+          <h4 class="seb-section-header sebnavbar-link" id="ExamPane">
+            <a class="anchorjs-link" href="#ExamPane"></a>Einstellungen im Reiter Exam
+          </h4>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_06_Exam.png" />
+          <p><span class="quote">Browser Exam Key / Config Key</span></p>
+          <p>Der Browser Exam Key und der Config Key erlauben es, unterschiedliche Aspekte einer Prüfung zu verifizieren. Beide hängen von sämtlichen Konfigurationswerten einer Datei ab, d.h. sie ändern sich, sobald sich ein Konfigurationswert ändert. Die Schlüssel können unabhängig voneinander verwendet werden; sind sie aktiviert, werden jedoch beide mit jeder HTTP-Anfrage gesendet. Kopieren Sie einen Schlüssel in das entsprechende Feld der Quiz-Einstellungen Ihres Prüfungssystems, das eine eingebaute Unterstützung für SEB 2.0 oder neuer hat.</p>
+          <p>WICHTIG: Kopieren Sie den bzw. die Schlüssel immer als letzten Schritt, nachdem die Konfigurationsdatei gespeichert wurde!</p>
+          <ul class="seblist">
+            <li><span class="quote">Use Browser Exam Key and Config Key</span>: Aktiviert die Verwendung des Browser Exam Key bzw. Config Key. Der Schlüssel wird in einem HTTP-Header gesendet, um den SEB-Client und seine Einstellungen gegenüber einem kompatiblen Prüfungssystem zu authentifizieren.</li>
+            <li><span class="quote">Browser Exam Key</span>: Kopieren Sie die Zeichenfolge des Browser Exam Key (die von Ihrer SEB-Konfiguration und von der SEB-Version/Anwendungssignatur abhängt) in das entsprechende Feld der Quiz-Einstellungen Ihres Prüfungssystems, das eine eingebaute Unterstützung für SEB 2.0 oder neuer hat. Plugins mit dieser Funktionalität wurden für die Learning-Management-Systeme <a href="https://github.com/moodleou/moodle-quizaccess_safeexambrowser" target="_blank">Moodle</a>, <a href="https://github.com/eqsoft/SEBPlugin" target="_blank">ILIAS</a> und OpenOlat veröffentlicht. Diese verfügen über eine eingebaute SEB-Unterstützung.<br>
+              <strong>Wichtig: Speichern Sie zuerst Ihre endgültigen Prüfungseinstellungen in einer .seb-Einstellungsdatei und kopieren Sie erst dann den Browser Exam Key in die Quiz-Einstellungen Ihres Prüfungssystems, da sich der Browser Exam Key bei jeder Änderung einer Einstellung ändert</strong>. <br>
+              Bitte beachten Sie: Wenn Sie dieselbe <span class="quote">.seb</span>-Datei mit Windows- und Mac-Clients verwenden möchten, sollten Sie die Datei nicht mehr verändern, sobald Sie die Browser-Exam-Key-Hashes in die Prüfungseinstellungen Ihres Quiz-Moduls kopieren. Ein erneutes Speichern ändert den Browser Exam Key dieser Datei auch in der SEB-Version der anderen Plattform. Die Schlüssel für die Mac- und die Windows-Version sind in jedem Fall unterschiedlich; Sie müssen also die endgültige <span class="quote">.seb</span>-Datei in beide Versionen laden und beide Schlüssel in Ihre Quiz-Einstellungen kopieren. <br>
+              <strong class="red">BITTE BEACHTEN:</strong> <span class="red">Jede SEB-Version (auch unterschieden nach Build-Plattform, d.h. 32- oder 64-Bit) erzeugt einen <u>anderen</u> Browser Exam Key!</span> Änderungen am Code und an den Konfigurationsoptionen schlagen sich im Schlüssel nieder; das ist die Idee hinter der Prüfung des Request-Headers anhand des Schlüssels in kompatiblen Prüfungssystemen. Wenn Sie eine bestehende Prüfungskonfiguration mit einer neuen SEB-Version verwenden möchten, müssen Sie den Browser Exam Key mit der neuen Version neu berechnen und den neuen Schlüssel in die Quiz-Einstellungen Ihres SEB-kompatiblen Prüfungssystems kopieren (Moodle, ILIAS und OpenOlat erlauben die Angabe mehrerer Schlüssel, falls Sie Ihren Prüfungsteilnehmenden zum Beispiel die Verwendung der aktuellen und der vorherigen SEB-Version erlauben möchten).</li>
+            <li><span class="quote">Config Key</span>: Kopieren Sie die Zeichenfolge des Config Key (die nur von Ihrer SEB-Konfiguration abhängt, die SEB-Version fliesst nicht ein!) in das entsprechende Feld der Quiz-Einstellungen Ihres Prüfungssystems, das eine eingebaute Unterstützung für SEB 2.0 oder neuer hat. Plugins mit dieser Funktionalität wurden für die Learning-Management-Systeme Moodle, ILIAS und OpenOlat veröffentlicht. Diese verfügen über eine eingebaute SEB-Unterstützung. <br>
+              <strong>Wichtig: Speichern Sie zuerst Ihre endgültigen Prüfungseinstellungen in einer .seb-Einstellungsdatei und kopieren Sie erst dann den Config Key in die Quiz-Einstellungen Ihres Prüfungssystems, da sich der Config Key bei jeder Änderung einer Einstellung ändert. <br>
+              </strong>Verwenden Sie den Config Key anstelle des Browser Exam Key in Szenarien, in denen mehr als eine Version von SEB (z.B. Mac und Windows) eingesetzt wird oder in denen Ihre Prüfungseinstellungen (bis zu einem gewissen Grad) gegenüber einem künftigen Update von SEB tolerant sein sollen.</li>
+          </ul>
+          <p><span class="quote">Reconfiguring Secure/Exam Session</span></p>
+          <p>Eine &quot;sichere Sitzung&quot; ist in diesem Zusammenhang eine Sitzung, die auf einer SEB-Konfigurationsdatei mit gesetztem Beenden-Passwort basiert. Ist aktuell kein Beenden-Passwort gesetzt, kommt diese Option nicht zum Tragen. Ist ein Beenden-Passwort gesetzt, erlaubt SEB das Neukonfigurieren/Neustarten, wenn die Option <strong>Allow reconfiguring secure/exam session</strong> gesetzt ist. Ist im Feld <strong>Reconfiguring URL</strong> ein URL-Muster eingetragen (die URL darf das Platzhalterzeichen * enthalten), wird der Download-Link gegen dieses URL-Muster geprüft.</p>
+          <p><strong class="red">BITTE BEACHTEN:</strong> Damit diese Option überhaupt funktioniert, muss die Option <strong>Download and open SEB Config Files</strong> im Reiter <strong>Down/Uploads</strong> aktiviert sein!</p>
+          <p><span class="quote">Session Handling</span></p>
+          <p>Mit den folgenden Parametern steuern Sie, ob eine Browser-Sitzung auf der Festplatte erhalten bleiben soll, z.B. damit Benutzer nach einer Neukonfiguration angemeldet bleiben.</p>
+          <ul class="seblist">
+            <li><span class="quote">Clear browser session when starting an exam or starting SEB</span>: Löscht die Browser-Sitzung beim Starten einer Prüfung bzw. beim Starten von SEB.</li>
+            <li><span class="quote">Clear browser session when ending an exam or terminating SEB (prevents deletion of browser cache if deactivated)</span>: Löscht die Browser-Sitzung beim Beenden einer Prüfung bzw. beim Beenden von SEB (ist die Option deaktiviert, wird das Löschen des Browser-Cache verhindert).</li>
+          </ul>
+          <p><span class="quote">Link to quit SEB after exam</span></p>
+          <p>SEB kann so konfiguriert werden, dass er nach dem Abgeben der Prüfung ohne Eingabe eines Beenden-Passworts beendet wird. Dazu wird ein <span class="quote">Quit-Link</span> (vollständige URL, beginnend mit http:// oder https://) festgelegt und auf der Zusammenfassungsseite platziert, die das LMS nach dem Abgeben der Prüfung anzeigt.</p>
+          <ul class="seblist">
+            <li><span class="quote">Ask user to confirm quitting</span>: Wenn nicht ausgewählt, wird SEB sofort beendet, sobald ein Quit-Link erkannt wird, ohne dass die Benutzer dies bestätigen müssen.</li>
+          </ul>
+
+          <p><span class="quote">Back to Start Button</span></p>
+          <ul class="seblist">
+            <li><span class="quote">Back to Start button</span>: Aktivieren Sie entweder die Option &quot;<span class="quote">Use Start URL</span>&quot; oder geben Sie einen Link ein, zu dem die Prüfung umgeleitet wird, wenn die Schaltfläche Back to Start gedrückt wird. Die Browser-Sitzung wird bei Verwendung dieser Funktion nicht neu gestartet (Sitzungs-Cookies werden nicht gelöscht; ein angemeldeter Benutzer wird nicht abgemeldet). Die Schaltfläche Back to Start wird in der SEB-Taskleiste angezeigt, wenn entweder die Option &quot;Use Start URL&quot; ausgewählt oder ein Link eingegeben wurde.</li>
+            <li><span class="quote">Title/tool tip text for the Back to Start button</span>: Dieser Text wird als Titel des Bestätigungsdialogs und als Tooltip des Symbols angezeigt. Lassen Sie das Feld leer, um einen Standardtext zu verwenden (der in die Sprachen der SEB-Benutzeroberfläche lokalisiert ist).</li>
+            <li><span class="quote">Protect Back to Start button with the quit/restart password</span>: Das Beenden-/Neustart-Passwort (falls gesetzt, siehe Reiter <a href="win_usermanual_de.html#GeneralPane">General</a>) muss eingegeben werden, wenn die Schaltfläche Back to Start betätigt wurde. Dieses Passwort sollte dem Prüfungssupport bzw. den Aufsichtspersonen mitgeteilt werden, damit sie bei einem Problem zum Anfang der Prüfung zurückkehren können.</li>
+          </ul>
+          <p><span class="quote">Query String Parameter</span></p>
+          <p>Erlaubt es, Parameter in der URL einer SEB-Konfigurationsdatei oder eines seb(s)-Links an die Start-URL zu übergeben, indem &lsquo;&quest;&rsquo; oder &lsquo;&quest;&quest;&rsquo; an den Link angehängt wird. Diese Funktion ermöglicht es z.B., die Start-URL zu personalisieren, indem eine Benutzer-ID aus einer anderen Webapplikation hinzugefügt wird, die den SEB-Link bereitstellt.</p>
+          <ul>
+            <li><span class="quote">Allow Query Parameter</span>: Wenn aktiviert, werden Query-Parameter des seb-Links an die Start-URL angehängt. Wenn nicht aktiviert, werden sämtliche Query-Parameter des seb-Links ignoriert.</li>
+          </ul>
+
+
+          <h4 class="seb-section-header sebnavbar-link" id="ApplicationsPane">
+            <a class="anchorjs-link" href="#ApplicationsPane"></a>
+            Einstellungen im Reiter Applications
+          </h4>
+          <p>Sie können erlauben, dass Drittapplikationen verwendet werden, während SEB läuft. Üblicherweise aktivieren Sie dazu die SEB-Taskleiste; dann wird für jede erlaubte Anwendung (bei der die Einstellung &quot;Icon in taskbar&quot; aktiviert ist) ein Anwendungssymbol in der SEB-Taskleiste angezeigt. Ein Klick auf das Symbol startet die Anwendung, falls sie noch nicht läuft, oder bringt ihr(e) Fenster in den Vordergrund. Hat eine laufende Anwendung mehrere Fenster geöffnet, zeigt SEB eine Fensterauswahl an. Sie können auch mit den Tasten Alt-Tab zwischen geöffneten Fenstern wechseln.</p>
+          <p>SEB lässt nur Anwendungen laufen, die unter &quot;Permitted Processes&quot; konfiguriert sind (solange die Einstellung &quot;Monitor processes&quot; aktiv ist). SEB kann diese Anwendungen jedoch nicht an Folgendem hindern:</p>
+          <p><strong>• Zugriff auf das Dateisystem (lokale Laufwerke oder Netzlaufwerke).</strong> Wenn Sie also eine Anwendung verwenden, die Dateien öffnen und speichern kann und einen Dateidialog anzeigt, können Studierende auf lokale Laufwerke und Netzlaufwerke des Prüfungscomputers zugreifen.</p>
+          <p><strong>• Zugriff auf das Internet.</strong> SEB verfügt nur über einen URL-Filter für den eingebauten Browser; andere Anwendungen und das System werden nicht am Zugriff auf das Internet gehindert. Jede Drittsoftware mit einem eingebauten Hilfe-Browser oder Ähnlichem kann also dazu verwendet werden, in einer Prüfung zu betrügen.</p>
+          <p>Die Verwendung solcher Anwendungen erfordert deshalb zusätzliche Massnahmen, zum Beispiel ein Laufwerk, das auf einem verwalteten Computer vor jeder Prüfung bereinigt wird, sowie eine Firewall (entweder Hardware oder Firewall-Filterregeln in einem virtuellen Desktop, siehe unten). Wenn Sie SEB mit Drittapplikationen auf nicht verwalteten Computern (BYOD, Geräte der Studierenden) einsetzen möchten, sollten Sie die Prüfung einschliesslich dieser Drittapplikationen in einer abgesicherten virtuellen Maschine durchführen, üblicherweise in einem virtuellen Desktop. <a href="http://safeexambrowser.org/vdi/Competence-Oriented_Exams_VDI+SEB_ETH-LET_2017_03.pdf" target="_blank">Dieses technische Papier</a> (englisch) beschreibt die Umgebung mit virtueller Desktop-Infrastruktur (VDI), welche die <a href="http://www.ethz.ch" target="_blank">ETH Zürich</a> (die bestplatzierte Universität Kontinentaleuropas und treibende Kraft hinter der Entwicklung des Safe Exam Browser) für solche Prüfungen einsetzt. Weitere (weniger technische) Papiere zu unserer Prüfungsumgebung finden Sie auf unserer Seite <a href="../about_publications_de.html">Publikationen</a>. Unsere Umgebung läuft auf verwalteten Computern und verwendet die durch SEB abgesicherte Software VMware View Client auf der lokalen Maschine sowie eine weitere SEB-Instanz, die innerhalb des virtuellen Desktops läuft. Dies erlaubt es, zusätzlich zu einer im SEB-Browser angezeigten Prüfung die konfigurierten erlaubten Drittapplikationen zu verwenden. In einem Bring-your-own-device-Szenario würden Sie idealerweise VDI mit einer Technologie wie <a href="https://www.vmware.com/pdf/horizon-view/horizon-html-access-4x-document.pdf" target="_blank">VMware Horizon View HTML Access</a> einsetzen. Die Studierenden müssen dann lediglich SEB auf ihren Windows- oder Mac-Laptops installieren bzw. ausführen. SEB würde so konfiguriert, dass er nur die Portalseite von HTML Access in einem bildschirmfüllenden Browserfenster lädt und anzeigt (idealerweise ohne die SEB-Taskleiste bzw. das Dock anzuzeigen). Die gesamte Prüfung findet im virtuellen Desktop statt, der sich perfekt absichern lässt. Sie müssen sich auch nicht darum kümmern, die Drittapplikationen, die Sie in Prüfungen verwenden möchten, an die Studierenden zu verteilen, zu konfigurieren und zu lizenzieren, da Sie diese Anwendungen nur einmal auf dem Master-Image für den VDI-Prüfungspool installieren und konfigurieren müssen. Fällt ein Prüfungscomputer während der Prüfung aus, gehen keine Daten verloren, da alles innerhalb des virtuellen Desktops auf Ihrer Server-Infrastruktur läuft. Üblicherweise haben solche Prüfungen einen browserbasierten Teil, in dem Sie die Fragen und allenfalls Vorlagendateien platzieren, welche die Studierenden dann in den erlaubten Drittapplikationen öffnen können. Nachdem sie die Arbeit an diesen Dokumenten beendet haben, können sie die Resultate speichern und über einen Fragetyp mit Datei-Upload in die Prüfung hochladen. Die Studierenden können nur mit dem leeren Dateisystem innerhalb des virtuellen Desktops interagieren; auf die lokalen Dateisysteme oder angeschlossene USB-Sticks ihrer BYOD-Prüfungscomputer haben sie ebenfalls keinen Zugriff.</p>
+
+          <h5 class="seb-section-header">Einstellungsoptionen:</h5>
+
+          <ul class="seblist">
+            <li><span class="quote">Monitor processes while SEB is running:</span> Wenn aktiviert, verhindert SEB, dass nicht erlaubte Prozesse Fenster anzeigen (einschliesslich Warnungen, Meldungsfenstern usw.), indem er diese sofort ausblendet. Kann SEB einen solchen Prozess nicht ausblenden (weil er mit den Rechten eines anderen Benutzers läuft, zum Beispiel SYSTEM), beendet SEB ihn. Für die Kioskmodi &quot;<span class="quote">Disable Explorer Shell</span>&quot; und &quot;<span class="quote">Create new desktop</span>&quot; (siehe Reiter <a href="win_usermanual_de.html#SecurityPane">Security</a>) ist &quot;Monitor processes...&quot; immer aktiviert und kann nicht deaktiviert werden (was in früheren SEB-Versionen möglich war). Sie können diese Funktion nur deaktivieren, wenn Sie den Kioskmodus &quot;None (for debugging only)&quot; verwenden.</li>
+          </ul>
+
+          <p>Neben der laufenden Prozessüberwachung im Betrieb wird beim Start von SEB ein Warn-/Dialogfenster angezeigt, das den Benutzer auffordert, die aktuell laufenden Anwendungen (die in der Liste der erlaubten und verbotenen Prozesse stehen) zu beenden und SEB anschliessend neu zu starten – oder die Anwendungen von SEB beenden zu lassen, mit dem Risiko eines Datenverlusts. Anwendungen, bei denen der Parameter <span class="quote">Force quit</span> gesetzt ist, werden automatisch beendet (ohne den Benutzer zu fragen).</p>
+
+
+          <h5 class="seb-section-header sebnavbar-link" id="PermittedProcessesSection">
+            <a class="anchorjs-link" href="#PermittedProcessesSection"></a>
+            Abschnitt Permitted Processes
+          </h5>
+
+          <p>Drittapplikationen und Prozesse, die während einer Prüfung laufen dürfen. Erlaubte Anwendungen erscheinen in der Anwendungsauswahl mit ihrem Symbol und ihrem mit dem Parameter <span class="quote">title</span> festgelegten Anwendungsnamen; sie können während einer Prüfung zusätzlich zum SEB-Browser verwendet werden.</p>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_07a_Applications_PermittedProcesses.png" />
+
+          <ul class="seblist">
+            <li><span class="quote">Allow switching to third party applications</span> (nur Mac): Ist diese Option aktiviert, wird der von SEB herbeigeführte Kioskmodus um eine Stufe reduziert. Der Prozesswechsler (<span class="quote">Cmd-Tab</span>) funktioniert dann, sodass zu anderen laufenden Anwendungen gewechselt werden kann.<br />
+              Verwenden Sie diese Option nur, wenn SEB in einem per Kindersicherung verwalteten Benutzerkonto läuft, in dem nur SEB und die gewünschten Anwendungen erlaubt sind. Zudem sollten Sie den <span class="quote">Einfachen Finder</span> einschalten und den Benutzern keinen Zugriff auf andere Konten mit Administratorrechten auf diesem Computer geben (siehe Handbuch von SEB für macOS: <a href="../macosx/mac_usermanual_en.html#secure_environment">Secure Environment</a>). <br />
+            </li>
+            <li><span class="quote">Allow Flash to switch to full screen mode</span> (nur Mac): Das Abspielen von Videos mit Flash im Vollbildmodus ist ein Sicherheitsproblem. Deshalb wird dringend empfohlen, wann immer möglich HTML5-Video (dort ist der Vollbildmodus unproblematisch) anstelle von Flash zu verwenden. Je nach Flash-Videoplayer und verwendetem Mac kann es schwierig sein, den Vollbildmodus wieder zu verlassen (am besten mit der Taste <span class="quote">Esc</span>). Wenn Sie den Vollbildmodus nicht benötigen, aktivieren Sie ihn hier also nicht.
+              <br />
+              Ist der Wechsel zu Drittapplikationen deaktiviert, ist der Flash-Vollbildmodus überhaupt nicht möglich.</li>
+            <li><span class="quote">Klicken Sie auf +/-</span>, um einen erlaubten Prozess hinzuzufügen bzw. zu entfernen.</li>
+            <li><span class="quote">Choose Application...</span> In der Regel sollten Sie diese Schaltfläche verwenden, um eine erlaubte Anwendung von Ihrem Laufwerk auszuwählen. SEB füllt <span class="quote">Title</span>, <span class="quote">Executable</span> und <span class="quote">Path</span> der Anwendung automatisch aus. Sie können den <span class="quote">Title</span> (der in der SEB-Taskleiste angezeigt wird) nach Wunsch ändern. <span class="quote">Path</span> bleibt üblicherweise leer, da Sie für Anwendungen, die installiert und korrekt in den <span class="quote">Windows App Paths</span> registriert wurden, den Pfad nicht angeben müssen (und auch nicht angeben sollten, da er auf einem anderen Client-System abweichen kann).</li>
+            <!--<li><span class="quote">Choose Application...</span> Displays a file requester for choosing an application (or a process executable file) which will be added to the list of permitted processes. <strong>Not yet available in SEB 2.0.</strong></li>
+            <li><span class="quote">Choose Process...</span> For choosing a running process which will be added to the list of permitted processes. <strong>Not yet available in SEB 2.0.</strong></li>-->
+          </ul>
+
+          <p class="seb-section-header quote">Selected Process details:</p>
+
+          <ul class="seblist">
+            <li><span class="quote">Active</span>: Gibt an, ob dieser Eintrag eines erlaubten Prozesses aktiv ist (kann beim Testen verwendet werden).</li>
+            <li><span class="quote">Title</span>: Titel der Anwendung, der in der Anwendungsauswahl angezeigt wird.</li>
+            <li><span class="quote">Description</span>: Optional; sollte erklären, um welche Art von Prozess es sich handelt, da dies aus dem Namen der ausführbaren Datei allein nicht immer ersichtlich ist.</li>
+            <li><span class="quote">OS</span>: Gibt an, auf welchem Betriebssystem der erlaubte Prozess läuft (derzeit funktioniert nur die Option <span class="quote">Win</span>).</li>
+            <li><span class="quote">Executable</span>: Dateiname der ausführbaren Datei, <strong>der keine Teile eines Dateisystempfads enthalten sollte</strong>, sondern nur den Dateinamen der exe-Datei (wie <span class="quote">calc.exe</span>).</li>
+            <li><span class="quote">Original Name</span>: Ursprünglicher Dateiname der ausführbaren Datei. Manche Dateien haben diese Metadaten-Information nicht. Ist sie vorhanden, gibt SEB dieser Zeichenfolge den Vorrang vor dem Dateinamen unter Executable.</li>
+            <li><span class="quote">Window Handling Process</span>: Ausführbare Datei des Prozesses, der das Hauptfenster tatsächlich verwaltet. Diese Angabe ist für Java- und einige andere Anwendungen notwendig (zum Beispiel OpenOffice, Eclipse, Adobe Acrobat).</li>
+            <li><span class="quote">Path</span>: Optionaler Dateisystempfad (systemspezifisch formatiert) zum Verzeichnis der ausführbaren Datei des Prozesses, <strong>ohne den Dateinamen, siehe Feld Executable</strong>. Ist der Pfad nicht angegeben oder relativ, durchsucht SEB die vom System bereitgestellten Pfade für Anwendungen. Für Anwendungen, die installiert und korrekt in den Windows App Paths registriert wurden, müssen Sie den Pfad nicht angeben. Liegt die ausführbare Datei einer Anwendung in einem Unterverzeichnis des in den Windows App Paths registrierten Pfads, genügt in der Regel die Angabe des relativen Pfads. SEB kann zudem Umgebungsvariablen im Pfad erlaubter Prozesse auflösen. Damit lassen sich auch Anwendungen als erlaubte Prozesse konfigurieren, die in Unterverzeichnissen des Benutzerverzeichnisses installiert sein müssen, zum Beispiel in %AppData%.</li>
+            <li><span class="quote">Arguments</span>: Argumente, die beim Starten an die ausführbare Datei der Anwendung angehängt werden. Sie können wählen, ob ein Argument <span class="quote">active</span> ist oder nicht (zum Testen). Mit den Schaltflächen <span class="quote">+/-</span> können Sie Argumente hinzufügen und entfernen.</li>
+            <li><span class="quote">Icon in taskbar</span>: Das Deaktivieren dieser Option ist hauptsächlich für Hintergrundprozesse (die keine Benutzerinteraktion erfordern) nützlich, die Sie beim Ausführen von SEB automatisch starten möchten.</li>
+            <li><span class="quote">Autostart</span>: Startet den Prozess automatisch zusammen mit SEB.</li>
+            <li><span class="quote">Identifier:</span> Zeichenfolge der Prozesskennung in umgekehrter Domain-Schreibweise (Mac) oder die Zeichenfolge bzw. Teilzeichenfolge des Hauptfenstertitels eines Prozesses, der kein MainWindow-Handle besitzt (Win). Letzteres ist üblicherweise bei Java-Anwendungen der Fall (verwenden Sie zum Beispiel &quot;OpenOffice&quot; für OpenOffice Calc).</li>
+            <li><span class="quote">Allow running in background</span>: Erlaubte Prozesse, bei denen diese Option gesetzt ist, dürfen beim Start von SEB bereits laufen. In diesem Fall fragt SEB den Benutzer nicht, ob der Prozess beendet werden darf, bevor mit dem Start von SEB fortgefahren wird. Prozesse mit der Option &quot;Allow running in background&quot; haben kein Symbol in der SEB-Taskleiste. Bei ihnen kann dennoch die Option &quot;Autostart&quot; gesetzt sein; in diesem Fall versucht SEB, den erlaubten Prozess zu starten, unabhängig davon, ob er bereits lief oder nicht (und die Option &quot;Icon in taskbar&quot; wird in diesem Fall berücksichtigt). <br />
+            <strong>Wenn Sie einen Hintergrundprozess benötigen, der zusammen mit SEB läuft und möglicherweise ein Fenster oder ein Warn-/Meldungsfenster anzeigt, müssen Sie die ausführbare Datei dieses Prozesses mit gesetzter Option &quot;Allow running in background&quot; zu den erlaubten Prozessen hinzufügen. Andernfalls blendet SEB das Fenster des Hintergrundprozesses aus, wenn &quot;Monitor processes&quot; ausgewählt ist (oder beendet den Prozess sogar, falls er nicht ausgeblendet werden kann).</strong></li>
+            <li><span class="quote">Allow user to select location of application</span>: Dem Benutzer wird ein Dateidialog angezeigt, mit dem er die ausführbare Datei der Drittapplikation suchen kann, wenn sie weder am angegebenen Pfad noch in den vom System bereitgestellten Pfaden gefunden wird (statt lediglich eine Fehlermeldung anzuzeigen). Es werden nur Anwendungen akzeptiert, die der angegebenen Zeichenfolge unter Executable entsprechen.</li>
+            <li><span class="quote">Force quit</span>: Gibt an, ob eine Anwendung bzw. ein Prozess auf unsanfte Weise beendet werden darf, was zu Datenverlust führen kann, wenn die Anwendung ungespeicherte Daten im Arbeitsspeicher hatte oder gerade auf einen persistenten Speicher bzw. ein Laufwerk schrieb. Kann diese Anwendung jederzeit gefahrlos beendet werden, hilft das Aktivieren dieser Einstellung, die Benutzer nicht unnötig zu behelligen: Ist diese Einstellung nämlich deaktiviert und läuft die Anwendung beim Start von SEB, wird ein Warn-/Dialogfenster angezeigt, das den Benutzer auffordert, diese erlaubte Anwendung zusammen mit anderen erlaubten und den verbotenen Anwendungen zu beenden und SEB anschliessend neu zu starten (oder die Anwendungen von SEB beenden zu lassen, mit dem Risiko eines Datenverlusts).<br />
+              Das Deaktivieren dieser Einstellung bedeutet nicht, dass Prozesse nicht beendet werden: Je nach den Möglichkeiten der Plattform versucht SEB zuerst, verbotene Prozesse und Anwendungen sanft zu beenden, oder bittet den Benutzer, dies selbst zu tun. Funktioniert das nicht, beendet SEB sie trotzdem (solange <em>Monitor processes</em> aktiviert ist). Das Aktivieren von <em>Force quit</em> beschleunigt diesen Vorgang jedoch.<br />
+              Dieses Flag sollte für macOS-Anwendungen, die sich sanft beenden lassen, nicht gesetzt werden (sie werden ohnehin automatisch beendet, ohne den Benutzer zu fragen).</li>
+            <!--<li><span class="quote">Code Signatures</span>: Displays detail information about the code signatures which allow to undoubtedly identify the process or application. To cover different versions of a process/application, multiple signatures can be added. This isn't necessary if the processes/applications are signed with a trusted signature (on OS X), because the signature identifies an application independently of the program version. Also you can generate code signatures here. <strong>Not yet available in SEB 2.0.</strong></li>-->
+          </ul>
+          <p>Java-Anwendungen (wie OpenOffice) können als erlaubte Prozesse verwendet werden, erfordern aber spezifische Einstellungen: Der Titel ihres Hauptfensters muss im Feld <span class="quote">Permitted Processes -&gt; Identifier</span> definiert werden (zum Beispiel &quot;OpenOffice Calc&quot;), die benötigte ausführbare Hauptdatei in <span class="quote">Permitted Processes -&gt; Executable</span> (&quot;scalc.exe&quot;) und der Prozess, der das Hauptfenster tatsächlich verwaltet, in <span class="quote">Permitted Processes -&gt; Window Handling Process(es)</span> (&quot;soffice.bin&quot;). Für dieses Beispiel sollte als Pfad der ausführbaren Datei in <span class="quote">Permitted Processes -&gt; Path</span> &quot;program&quot; eingetragen werden, da dies der relative Pfad vom OpenOffice-Hauptverzeichnis, das in den Windows <span class="quote">App Paths</span> registriert ist, zur ausführbaren Hauptdatei ist.</p>
+
+
+          <h5 class="seb-section-header sebnavbar-link" id="ProhibitedProcessesSection">
+            <a class="anchorjs-link" href="#ProhibitedProcessesSection"></a>
+            Abschnitt Prohibited Processes
+          </h5>
+
+          <p>Liste der Prozesse, die während einer Prüfung nicht laufen dürfen. Mit der Liste der verbotenen Prozesse können Sie verhindern, dass bestimmte Anwendungen und Hintergrundprozesse zusammen mit SEB laufen. Wenden Sie dies nicht oder nur mit Vorsicht auf Systemprozesse an (testen Sie, ob das System weiterhin stabil läuft, wenn die verbotenen Prozesse von SEB beendet werden). SEB fordert den Benutzer beim Start oder vor dem Starten einer Prüfung über einen SEB-Link immer zuerst auf, die Anwendungen in der Liste der verbotenen Prozesse manuell zu beenden (Letzteres, falls die Prüfungseinstellungen andere verbotene Prozesse enthalten als die SEB-Client-Einstellungen und SEB direkt gestartet wurde, nicht durch Öffnen eines SEB-Links in einem anderen Browser).</p>
+          <p><strong>Seit SEB 2.1.7 werden einige Standardprozesse von SEB automatisch blockiert, da sie zum Betrügen verwendet werden könnten und während Prüfungen nicht laufen sollten.</strong> Diese standardmässig verbotenen Prozesse werden automatisch zu allen SEB-Einstellungen hinzugefügt, sowohl beim Bearbeiten dieser Einstellungen im SEB-Konfigurationswerkzeug als auch beim Start des SEB-Clients. Sie können nicht aus der Liste der verbotenen Prozesse entfernt werden (wenn Sie es versuchen, fügt der SEB-Client sie automatisch wieder hinzu). Sie können die Prüfung durch SEB jedoch deaktivieren, indem Sie in Ihren SEB-Einstellungen das Kontrollkästchen &quot;Active&quot; für den betreffenden verbotenen Prozess deaktivieren. Wenn Sie also Parameter wie &quot;Active&quot; für solche Prozesse ändern, verwendet SEB Ihre Vorgabe.</p>
+          <p>Für Prozesse, bei denen es keine Rolle spielt, ob sie von SEB beendet werden (etwa Anwendungen mit einer ordentlichen automatischen Speicherung oder solche, die keine vom Benutzer eingegebenen Daten enthalten, die beim Beenden verloren gehen könnten), können Sie den Parameter &quot;Force quit&quot; setzen. Dann fordert SEB den Benutzer nicht auf, den Prozess zu beenden, sondern beendet ihn stillschweigend.</p>
+          <p>Es mag umständlich sein, laufende Anwendungen vor dem Start einer Prüfung beenden zu müssen, aber dies ist für SEB die einzige Möglichkeit zu verhindern, dass bestimmte Anwendungen zum Betrügen verwendet werden. <strong>Die sicherste Prüfungsumgebung wäre gegeben, wenn die Studierenden vor der Prüfung ALLE Anwendungen beenden würden.</strong></p>
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_07b_Applications_ProhibitedProcesses.png" />
+
+          <p class="quote">Selected Process details:</p>
+          <ul class="seblist">
+            <li><span class="quote">Active</span>: Gibt an, ob dieser Eintrag eines verbotenen Prozesses aktiv ist.</li>
+            <li><span class="quote">Executable</span>: Prozessname, üblicherweise der Dateiname der ausführbaren Datei.</li>
+            <li><span class="quote">Description</span>: Optional; sollte erklären, um welche Art von Prozess es sich handelt, da dies aus dem Namen der ausführbaren Datei allein nicht immer ersichtlich ist.</li>
+            <li><span class="quote">Original Name</span>: Ursprünglicher Dateiname der ausführbaren Datei. Manche Dateien haben diese Metadaten-Information nicht. Ist sie vorhanden, gibt SEB dieser Zeichenfolge den Vorrang vor dem Dateinamen unter Executable.</li>
+            <li><span class="quote">OS</span>: Gibt an, auf welchem Betriebssystem SEB nach dem verbotenen Prozess Ausschau halten soll (derzeit funktioniert nur <span class="quote">Win</span>).</li>
+            <li><span class="quote">Identifier:</span> Zeichenfolge der Prozesskennung in umgekehrter Domain-Schreibweise (Mac) oder die Zeichenfolge bzw. Teilzeichenfolge des Hauptfenstertitels eines Prozesses, der kein MainWindow-Handle besitzt (Win). Letzteres ist üblicherweise bei Java-Anwendungen der Fall (verwenden Sie zum Beispiel &quot;OpenOffice&quot; für OpenOffice Calc).</li>
+            <!--<li><span class="quote">User</span><br />
+              Username  under which this process is running.  If no user is indicated, then the process is killed regardless under which user it's running. Instead of this identifier also check box current user can be used. <strong>Not yet available in SEB 2.0.</strong></li>
+            <li><span class="quote">Current user</span><br />
+              Boolean indicating that the prohibited process has to run under the currently logged in user. Use it instead of indicating the user identifier (<em>user</em> field). <strong>Not yet available in SEB 2.0.</strong></li>-->
+            <li><span class="quote">Force quit</span>: Gibt an, ob eine Anwendung bzw. ein Prozess auf unsanfte Weise beendet werden darf, was zu Datenverlust führen kann, wenn die Anwendung ungespeicherte Daten im Arbeitsspeicher hatte oder gerade auf einen persistenten Speicher bzw. ein Laufwerk schrieb. Kann diese Anwendung jederzeit gefahrlos beendet werden, hilft das Aktivieren dieser Einstellung, die Benutzer nicht unnötig zu behelligen: Ist diese Einstellung nämlich deaktiviert und läuft die Anwendung beim Start von SEB, wird ein Warn-/Dialogfenster angezeigt, das den Benutzer auffordert, diese verbotene Anwendung zusammen mit erlaubten Anwendungen zu beenden und SEB anschliessend neu zu starten (oder die Anwendungen von SEB beenden zu lassen, mit dem Risiko eines Datenverlusts).<br />
+              Das Deaktivieren dieser Einstellung bedeutet nicht, dass Prozesse nicht beendet werden: Je nach den Möglichkeiten der Plattform versucht SEB zuerst, verbotene Prozesse sanft zu beenden, oder bittet den Benutzer, dies selbst zu tun. Funktioniert das nicht, beendet SEB sie trotzdem (solange <em>Monitor processes</em> aktiviert ist). Das Aktivieren von <em>Force quit</em> beschleunigt diesen Vorgang jedoch.<br />
+              Dieses Flag sollte für macOS-Anwendungen, die sich sanft beenden lassen, nicht gesetzt werden (sie werden ohnehin automatisch beendet, ohne den Benutzer zu fragen).</li>
+            <!--<li><span class="quote">Code Signatures</span>: Displays detail information about the code signatures which allow to undoubtedly identify the process or application. To cover different versions of a process binary/application, multiple signatures can be added. This isn't necessary if the process binaries/applications are signed with a trusted signature (on OS X), because the signature identifies an application independently of the program version. Also you can generate code signatures here. <strong>Not yet available in SEB 2.0.</strong></li>-->
+          </ul>
+
+
+          <h4 class="seb-section-header sebnavbar-link" id="AdditionalResources">
+            <a class="anchorjs-link" href="#AdditionalResources"></a>
+            Reiter Additional Resources (derzeit nicht vorhanden)
+          </h4>
+          <p>Die meisten Funktionen von SEB 2 wurden nach SEB 3 migriert. Die Funktion &quot;Additional Resources&quot; (zusätzliche Ressourcen) wurde wegen der hohen Priorität anderer neuer Funktionen (Integration von SEB Server) jedoch noch nicht migriert. Es ist aber geplant, diese Funktion mit einer späteren Version 3.x von SEB wieder bereitzustellen.</p>
+
+
+          <h4 class="seb-section-header sebnavbar-link" id="NetworkPane">
+            <a class="anchorjs-link" href="#NetworkPane"></a>
+            Einstellungen im Reiter Network
+          </h4>
+
+          <h5 class="seb-section-header sebnavbar-link" id="NetworkPaneFilterSection">
+            <a class="anchorjs-link" href="#NetworkPaneFilterSection"></a>
+            Abschnitt Filter
+          </h5>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_09a_Network_Filter.png" />
+
+          <ul class="seblist">
+            <li><span class="quote">Activate URL filtering</span>: Filtert URLs beim Laden von Webseiten anhand des unten und in den zusätzlichen Ressourcen definierten Filtersatzes.<br />
+            </li>
+            <li><span class="quote">Filter also embedded content</span>: Wenn ausgewählt, werden auch alle eingebetteten Ressourcen anhand des Filtersatzes gefiltert. Beachten Sie, dass es pro Seite Hunderte von Ressourcen wie Bilder und andere Medien geben kann; das Filtern aller Inhalte kann das Laden der Seiten deshalb verlangsamen.</li>
+          </ul>
+          <p>Die Tabelle enthält URL-Filterregeln, die jeweils aus einer Aktion <span class="quote">allow</span> (erlauben) oder <span class="quote">block</span> (blockieren) bestehen. Der URL-Filter verarbeitet immer zuerst die Regeln mit der Aktion block. Trifft eine davon zu, wird die entsprechende HTTP-Anfrage verworfen. Trifft keine block-Regel zu, werden die Regeln mit der Aktion allow verarbeitet. Trifft eine davon zu, wird die Anfrage geladen. Trifft keine allow-Regel zu, wird die Anfrage verworfen.<br />
+          Das Verwerfen einer HTTP-Anfrage bedeutet, dass einem Link mit dieser URL nicht gefolgt wird und der Benutzer mit einer Meldung darüber informiert wird. Ist das Filtern von Inhalten aktiviert, wird eine eingebettete Ressource mit der entsprechenden URL nicht geladen; in diesem Fall erfolgt keine Benachrichtigung, es wird jedoch ins Protokoll geschrieben. Erstellen Sie eine neue Regel, indem Sie auf die Schaltfläche <span class="codetext">'+'</span> unterhalb der Tabelle klicken. Entfernen Sie eine Regel, indem Sie sie in der Tabelle auswählen und auf die Schaltfläche <span class="codetext">'-'</span> klicken.</p>
+
+          <p>SEB erstellt automatisch eine allow-Filterregel für die genaue Adresse der in diesen Einstellungen definierten <span class="quote">Start URL</span>. Das bedeutet: Lautet Ihre <span class="quote">Start URL</span> <span class="path">example.com</span>, sind alle Seiten und Ressourcen der Domain example.com erlaubt. Lautet Ihre <span class="quote">Start URL</span> <span class="path">example.com/exams/engineering2015-1.html</span>, sind nur Seiten mit genau dieser Adresse erlaubt. In diesem Fall müssen Sie manuell eine allow-Filterregel hinzufügen, damit alle Seiten und Ressourcen erlaubt sind, die Ihre Prüfung verwendet (wie <span class="path">example.com/exams/*</span>).</p>
+          <p><strong>Wenn Sie URL-Filterregeln in SEB 2.1.x für Windows definiert haben, müssen Sie diese im aktuellen SEB-Konfigurationswerkzeug (SEB für Windows &gt;= 2.2) gemäss dem neuen Schema für Filterregeln neu eingeben.</strong> URL-Filterregeln, die mit SEB für macOS erstellt und gespeichert wurden, sind bereits mit SEB &gt;= 2.2 für Windows kompatibel.</p>
+
+          <p class="seb-section-header quote">Rules</p>
+
+          <ul class="seblist">
+            <li><span class="quote">Active</span>:
+              Gibt an, ob die Regel aktiv ist.</li>
+            <li><span class="quote">Regex</span>:
+              Gibt an, ob die Regel ein regulärer Ausdruck ist. <br />
+            Ist <em>Regex</em> nicht angekreuzt, kann die Regel mit dem Platzhalter <span class="codetext">'*'</span> formuliert werden, der für eine beliebige Zeichenfolge beliebiger Länge steht.</li>
+            <li><span class="quote">Action</span>: Aktion, die ausgeführt wird, wenn der zugehörige Ausdruck zutrifft. Mögliche Aktionen:
+              <ul class="seblist">
+                <li><span class="quote">block</span><br />
+                Trifft der Ausdruck auf die URL zu, wird sie abgelehnt, und die Verarbeitung der restlichen Regeln wird abgebrochen.</li>
+                <li><span class="quote">allow</span><br />
+                  Trifft der Ausdruck auf die URL zu, wird sie akzeptiert, und die Verarbeitung der restlichen Regeln wird abgebrochen.</li>
+              </ul>
+              <br />
+            Erreicht der URL-Filter die letzte Regel (wurde also kein zutreffender block- oder allow-Ausdruck gefunden), wird die URL verworfen. Wenn Sie möchten, dass die URL akzeptiert wird, falls kein zutreffender block- (oder allow-)Ausdruck gefunden wurde, fügen Sie einen Ausdruck <span class="codetext">'allow *'</span> hinzu.</li>
+            <li><span class="quote">Expression</span>:
+              Ein Textfeld, das den Filterausdruck bzw. das Filtermuster enthält, entweder als regulärer Ausdruck (Regex) oder als einfacherer Filterausdruck mit dem Platzhalterzeichen <span class="codetext">'*'</span>. Ein Filterausdruck kann gegen alle Elemente einer URL/URI gemäss <a href="http://tools.ietf.org/html/rfc3986" target="_blank">RFC 3986</a> filtern: <span class="codetext"><br />
+              <br />
+              scheme://user:password@host:port/path?query#fragment<br />
+              <br />
+              </span>      <span class="quote">Format eines Filterausdrucks im Nicht-Regex-Format:</span><br />
+              <ul class="seblist">
+                <li>Das Schema (scheme) ist optional; ihm muss <span class="codetext">'://'</span> folgen.<br />
+                </li>
+                <li>Das Feld host ist erforderlich (ausser beim Filtern gegen ein Protokoll wie about:blank oder data:) und ist entweder ein teilweiser oder vollständiger Hostname oder eine IP-Adresse. Es kann auch das Platzhalterzeichen <span class="codetext">'*'</span> enthalten oder vollständig dadurch ersetzt werden, Einzelheiten siehe unten. Der URL-Filter löst Hostnamen nicht selbst auf: Wenn Sie also alles erlauben und nur <span class="codetext">'hostname.com'</span> blockieren, könnte dieser Host immer noch über seine IP-Adresse erreicht werden. Sie sollten deshalb hauptsächlich Whitelisting verwenden, um während einer Prüfung nur den Zugriff auf bestimmte Sites zu erlauben.</li>
+                <li>Dem Feld host kann optional ein <span class="codetext">'.'</span> (Punkt) vorangestellt werden, um das Matching von Subdomains zu deaktivieren, Einzelheiten siehe unten.</li>
+                <li>Nach dem Host kann ein optionaler Port folgen, der immer mit dem Zeichen <span class="codetext">':'</span> beginnen muss. Es muss ein gültiger Port-Wert von 1 bis 65535 sein.</li>
+                <li>Nach dem Host bzw. nach dem Port kann ein optionaler Pfad folgen, der immer mit dem Zeichen <span class="codetext">'/'</span> beginnen muss. Teile des Pfads können durch das Platzhalterzeichen <span class="codetext">'*'</span> ersetzt werden. Endet ein Pfad mit <span class="codetext">'/'</span>, wird dieser abschliessende <span class="codetext">'/'</span> entfernt (da der Filter nicht zwischen Pfaden mit und ohne abschliessenden <span class="codetext">'/'</span> unterscheidet).</li>
+                <li>URL-Parameter wie ein Query-String können angegeben werden und müssen immer mit dem Zeichen <span class="codetext">'?'</span> beginnen. Teile der Query können durch das Platzhalterzeichen <span class="codetext">'*'</span> ersetzt werden. Wird &quot;?.&quot; als Query angegeben, erzwingt SEB, dass keine Query vorhanden ist.</li>
+                <li>Das Filtern gegen ein Fragment ist in der Regel nicht sinnvoll, da der Inhalt durch Scrollen der geladenen Seite erreicht werden kann. Das Erlauben bestimmter Fragmente könnte Benutzer dazu zwingen, einen Link zu einem bestimmten Anker einer Seite zu verwenden (andere Links würden nicht funktionieren).<br />
+                  <br />
+                  <span class="quote">      Beispiele für Filterausdrücke:</span></li>
+                <li><span class="codetext"><strong>'example.com'</strong></span> trifft auf <span class="codetext">'example.com'</span>, <span class="codetext">'www.example.com'</span> und <span class="codetext">'www.mail.example.com'</span> zu (intern verarbeitet als Hostnamen-Suche nach <span class="codetext">'example.com'</span> und als Suche nach <span class="codetext">'*.example.com'</span>)</li>
+                <li><span class="codetext"><strong>'.www.example.com'</strong></span> trifft genau auf <span class="codetext">'*://www.example.com'</span> zu (keine anderen Subdomains)</li>
+                <li><span class="codetext"><strong>'mail.*'</strong></span> trifft auf alle Hosts zu, die eine Subdomain oder Domain <span class="codetext">'mail'</span> haben, wie <span class="codetext">'mail.ethz.ch'</span>, <span class="codetext">'www.mail.gov.to'</span>, <span class="codetext">'mail.com'</span></li>
+                <li><span class="codetext"><strong>'*:8088'</strong></span> trifft auf alle Anfragen an Port 8088 zu</li>
+                <li><span class="codetext"><strong>'example.com/stuff/*'</strong></span> trifft auf alle Anfragen an beliebige Subdomains von <span class="codetext">'example.com'</span> zu, die <span class="codetext">'stuff'</span> als erstes Segment des Pfads haben</li>
+                <li><strong><span class="codetext">'example.com/images/*.png'</span> </strong>trifft auf alle Anfragen an beliebige Subdomains von <span class="codetext">'example.com'</span> zu, die <span class="codetext">'/images/'</span> als erstes Segment des Pfads und <span class="codetext">'.png'</span> als Dateierweiterung einer Datei-URL haben (trifft also auf alle PNG-Bilder im Verzeichnis <span class="codetext">'/images/'</span> oder in dessen Unterverzeichnissen zu)</li>
+                <li><span class="codetext"><strong>'*.net'</strong></span> trifft auf alle Hosts mit beliebigen Subdomains in der Top-Level-Domain .net zu, wie <span class="codetext">'example.net'</span>, <span class="codetext">'www.example.net'</span>, <span class="codetext">'www.mail.example.net'</span></li>
+                <li><span class="codetext"><strong>'*/*.net'</strong></span> trifft auf alle Dateien mit der Dateierweiterung <span class="codetext">'.net'</span> auf beliebigen Hosts zu<br />
+                  <br />
+                  Für komplexe Filterungen (wenn ein einfacher Filter nicht alle möglichen Formatierungen einer komplexen URL abdeckt) sollten Sie die Verwendung eines regulären Ausdrucks in Betracht ziehen oder den Ausdruck in mehrere Filterregeln aufteilen. Die Reihenfolge der Filterregeln ist nicht relevant.<br />
+                  <br />
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+
+          <h5 class="seb-section-header sebnavbar-link" id="NetworkPaneCertificatesSection">
+            <a class="anchorjs-link" href="#NetworkPaneCertificatesSection"></a>
+            Abschnitt Certificates
+          </h5>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_09b_Network_Certificates.png" />
+
+          <ul class="seblist">
+            <li><span class="quote">Choose TLS/SSL certificate to embed into configuration... </span>Hier können Sie <span class="quote">SSL-Serverzertifikate</span> auswählen, die im <em>Windows-Zertifikatspeicher</em> abgelegt sind (wenn Sie eine Zertifikatsdatei haben, üblicherweise im Format <strong>.cer</strong>, müssen Sie sie zuerst in den <em>Windows-Zertifikatspeicher</em> importieren; je nach Format können Sie eine solche Zertifikatsdatei einfach doppelklicken, um den Zertifikatimport-Assistenten von Windows aufzurufen). Die zu dieser Tabelle hinzugefügten Zertifikate werden beim Speichern in die <span class="quote">.seb</span>-Einstellungsdatei eingebettet und auf den SEB-Clients verwendet, die mit dieser <span class="quote">.seb</span>-Prüfungskonfiguration gestartet werden. Den Benutzern wird dann keine Warnung angezeigt, wenn sie sich mit HTTPS-Servern mit diesen selbstsignierten Zertifikaten verbinden, und Sie müssen SSL-Zertifikate nicht manuell auf die Prüfungs-Client-Computer verteilen<strong>.</strong></li>
+            <li><span class="quote">Debug certificate:</span> Debug-Zertifikate erlauben es, den DNS-Namen zu ändern (Sie können den Zertifikatsnamen in der Zertifikatsliste überschreiben), sodass ein Server mit einem falschen Domainnamen akzeptiert wird, wenn seine Domain im Feld für den Zertifikatsnamen eingetragen ist. Auch abgelaufene Zertifikate werden akzeptiert. Wird diese Option nicht verwendet, müssen die URLs des aufgerufenen sicheren Servers mit den Eigenschaften 'Subject Common Name' oder 'Subject Alternative Name' des Zertifikats übereinstimmen.</li>
+            <li><span class="quote">Choose identity to embed into configuration... </span>Sie können auch im <em>Windows-Zertifikatspeicher</em> abgelegte <span class="quote">kryptografische Identitäten</span> auswählen (abgelegt unter <strong>Current User/Personal</strong> und <strong>Current User/Trusted People</strong>), die sich zum Entschlüsseln von <span class="quote">.seb</span>-Dateien auf SEB-Prüfungs-Clients eignen (X.509-Zertifikate mit öffentlichem RSA-Schlüssel und zugehörigem privatem Schlüssel). Wenn Sie eine Zertifikatsarchivdatei im Format .p12 oder .pfx haben, müssen Sie sie zuerst in den <em>Windows-Zertifikatspeicher</em> importieren (üblicherweise können Sie eine solche Zertifikatsdatei einfach doppelklicken, um den Zertifikatimport-Assistenten von Windows aufzurufen). <strong>Beim Importieren der .p12/.pfx-Identitätsdatei muss der enthaltene private Schlüssel als &quot;exportierbar&quot; markiert werden.</strong> Die zu dieser Tabelle hinzugefügten Identitäten werden in die <span class="quote">.seb</span>-Einstellungsdatei eingebettet. Verwenden Sie diese Funktion, um eine <span class="quote">.seb</span>-Datei zum Konfigurieren eines Clients zu erstellen, und fügen Sie die Identität bzw. Identitäten hinzu, die Sie später zum Ver- und Entschlüsseln von <span class="quote">.seb</span>-Dateien zum Starten von Prüfungen verwenden möchten. Beim Öffnen dieser <span class="quote">.seb</span>-Datei auf Ihren Prüfungs-Clients werden die eingebetteten Identitäten in den <em>Windows-Zertifikatspeicher</em> (bzw. auf Macs in den <em>Schlüsselbund</em>) importiert, sodass sie später zum Entschlüsseln von Prüfungseinstellungen verwendet werden können. Bitte beachten Sie, dass die privaten Schlüssel, die bei diesem Vorgang in den Windows-Zertifikatspeicher der Prüfungs-Clients importiert werden, zur Erhöhung der Sicherheit als nicht exportierbar markiert werden. Wenn Sie die Identität nicht mit einer Client-Konfigurationsdatei mit eingebetteten Identitäten, sondern mit einem <strong>Deployment-System</strong> auf die Prüfungs-Client-Geräte verteilen, können Sie die Identitätszertifikate unter Local Machine/Trusted People ausrollen. Dann stehen sie allen Benutzern dieser Maschine zur Verfügung (da Windows sie allen Benutzern in deren Speicher Current User/Trusted People bereitstellt).</li>
+            <li><span class="quote">Pin embedded certificates</span>: Umgeht den eingebauten Zertifikatspeicher des Browsers. Sie müssen TLS- oder CA-Zertifikate in die SEB-Einstellungen einbetten, welche die Vertrauensstellung für die sicheren Server herstellen, mit denen sich SEB verbinden soll.</li>
+          </ul>
+
+          <h5 class="sebh5">In SEB können Probleme mit SSL-Zertifikaten auftreten:</h5>
+
+          <ul class="seblist">
+            <li>Selbst wenn Ihre gesicherte Site Zertifikate verwendet, denen Browser wie Firefox generell vertrauen, kann es mit dem SEB-Browser <span class="quote">XULRunner</span> zu einem Problem kommen. Das Problem tritt auf, wenn Ihr Serverzertifikat von einem Zwischenzertifikat (Intermediate Certificate) einer vertrauenswürdigen Zertifizierungsstelle signiert wurde. In diesem Fall muss dem Browser zur Validierung die gesamte Ausstellerkette geliefert werden. Möglicherweise müssen Sie Ihren Serveradministrator bitten, die Einstellungen entsprechend zu ändern, um das Problem zu lösen. <br />
+            Weitere Informationen finden Sie in der Dokumentation Ihres Webservers: <a href="http://httpd.apache.org/docs/2.2/mod/mod_ssl.html#sslcertificatechainfile" target="_blank">Apache 2.2</a>, <a href="http://support.microsoft.com/kb/954755" target="_blank">IIS</a>. Auch in unserem Forum gibt es eine <a href="https://sourceforge.net/p/seb/discussion/844844/thread/16c9eec9/#031f" target="_blank">Diskussion</a> zu diesem Problem.</li>
+          </ul>
+
+          <h5 class="seb-section-header sebnavbar-link" id="NetworkPaneProxiesSection">
+            <a class="anchorjs-link" href="#NetworkPaneProxiesSection"></a>
+            Abschnitt Proxies
+          </h5>
+
+          <p>In diesem Reiter können Sie Proxy-Einstellungen für die Prüfungs-Client-Computer konfigurieren, welche die Proxy-Einstellungen des Systems auf den Clients übersteuern. Derzeit können Sie Adresse und Port eines Proxy-Servers manuell für HTTP-, HTTPS-, FTP- und SOCKS-Proxys (ohne Authentifizierung) angeben sowie die automatische Proxy-Erkennung und die automatische Proxy-Konfiguration verwenden. Sie können auch Host-/Domain-Adressen zur Ausnahmeliste (Bypass) hinzufügen.</p>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_09c_Network_Proxies.png" />
+
+          <h4 class="seb-section-header sebnavbar-link" id="SecurityPane">
+            <a class="anchorjs-link" href="#SecurityPane"></a>Einstellungen im Reiter Security
+          </h4>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_10_Security.png" />
+          <p><span class="quote">SEB Service</span> (Win): Der SEB Service ist ein Hintergrundprozess, der mit erhöhten Rechten (als Administrator) läuft. Dies ist notwendig, um gewisse Systemfunktionen zu sperren und wieder freizugeben (die Optionen des mit Ctrl-Alt-Del aufgerufenen Windows-Sicherheits-Bildschirms) und um Windows Update zu pausieren. Der SEB-Windows-Service wird automatisch zusammen mit der SEB-Anwendung installiert und anschliessend gestartet; in seltenen Fällen kann es jedoch vorkommen, dass der Service gestoppt wird. Nach einem Neustart des Computers sollte er wieder gestartet werden. Sie können den Service auch mit dem Windows Task-Manager (im Reiter Dienste) manuell neu starten.</p>
+          <ul>
+            <li><span class="quote">Ignore SEB Service</span><br>
+              Um Problemen auf unbekannten Geräten vorbeugen zu können (z.B. mit bestimmter Virenschutz-Software), kann ignoriert werden, ob der SEB Service läuft oder nicht.</li>
+            <li><span class="quote">SEB Service Policy</span>
+              <br>
+              Wenn der SEB Service nicht ignoriert werden soll, können Sie die Richtlinie festlegen, die gilt, wenn auf einem Prüfungs-Client der SEB Service nicht läuft:
+              <ul>
+                <li><span class="quote">allow to use SEB without service</span>: SEB darf ohne laufenden SEB Service ausgeführt werden; im Protokoll wird lediglich vermerkt, dass der Service den Computer während der Prüfung nicht abgesichert hat.</li>
+                <li><span class="quote">warn when service is not running</span>: Es wird eine Warnung angezeigt, wenn der Service nicht läuft; die Prüfung kann aber gestartet werden.</li>
+                <li><span class="quote">allow to use SEB only with service</span>: SEB darf nur ausgeführt werden, wenn der SEB Service läuft. <br />
+                </li>
+              </ul>
+            </li>
+            <li><span class="quote">Allow Windows Update to run while SEB is running</span>: Erlaubt Windows, im Hintergrund Updates auszuführen, was möglicherweise zu Unterbrüchen der Netzwerkverbindung oder anderer prüfungsrelevanter Dienste führen kann.</li>
+            <li><span class="quote">Allow notifications from Chrome browser</span>: Diese Option kommt nur zum Tragen, wenn Chrome als externe Anwendung verwendet wird.</li>
+            <li><span class="quote">Allow remote session/screen sharing</span>: Erlaubt die Verwendung von Windows-Remote-Sitzungen (z.B. wenn RDP benötigt wird) und der Bildschirmfreigabe von macOS.</li>
+          </ul>
+          <p><span class="quote">Kiosk mode</span>: Diese Einstellung legt fest, wie der Computer auf SEB beschränkt wird.<br />
+          </p>
+          <ul>
+            <li><span class="quote">Create new desktop</span>: SEB und alle erlaubten Anwendungen werden auf einem neuen Desktop gestartet. Der Wechsel zum Standard-Desktop ist nicht möglich, sodass andere Anwendungen während der Prüfung unsichtbar und nicht erreichbar sind. Dieser Kioskmodus kann verhindern, dass bestimmte Drittsoftware korrekt zusammen mit SEB läuft, etwa gewisse Software zur Bildschirmaufzeichnung oder die Windows-Bildschirmtastatur (weshalb dieser Kioskmodus nicht mit dem Touch-optimierten Modus verwendet werden kann).</li>
+            <li><span class="quote">Disable Explorer Shell</span>: Der Windows-Explorer wird beim Start der Prüfung geschlossen und danach wieder gestartet. Alle anderen auf dem Computer laufenden Anwendungen werden ausgeblendet, verbotene Anwendungen werden geschlossen. Fenster aller nicht erlaubten Anwendungen/Prozesse werden ausgeblendet (oder, falls das nicht möglich ist, die betreffenden Anwendungen beendet), wenn sie sich öffnen oder in den Vordergrund zu kommen versuchen. Dieser Kioskmodus ist mit gewisser Software zur Bildschirmaufzeichnung bzw. zum Proctoring (wie ObserveIt) und mit der Windows-Bildschirmtastatur kompatibel.</li>
+            <li><span class="quote">None</span>: SEB läuft ohne Kioskmodus; der Wechsel zu anderen Anwendungen ist möglich. Verwenden Sie dies nur zur Fehlersuche.</li>
+          </ul>
+          <p><span class="quote">Allow SEB to run inside virtual machine</span>: Legt fest, ob SEB in einer virtuellen Maschine laufen darf (z.B. für Prüfungen in virtuellen Desktop-Umgebungen) oder nicht (um mögliche Manipulationen zu verhindern).</p>
+          <p><span class="quote">Allow screen capture / PrintScreen</span>: Steuert PrintScreen und die Bildschirmaufnahme von macOS (aufgerufen mit cmd-3 und cmd-4). Diese Einstellung entspricht Enable PrintScreen im Reiter <a href="win_usermanual_de.html#HookedKeysPane">Hooked Keys</a>. Haben Benutzer den DropBox-Client installiert und so aktiviert, dass Bildschirmfotos direkt in ihre DropBox hochgeladen werden, wird auch dies unterbunden, wenn PrintScreen deaktiviert ist.</p>
+          <p><span class="quote">Allow remote session/screen sharing</span>: Erlaubt die Verwendung von Windows-Remote-Sitzungen und der Bildschirmfreigabe von macOS.</p>
+          <p><span class="quote">Use private clipboard (Mac)</span>: Wenn aktiviert, funktioniert Ausschneiden/Kopieren/Einfügen nur mit Inhalten innerhalb des SEB-Browsers; die private Zwischenablage akzeptiert keine Inhalte aus anderen Anwendungen oder Werkzeugen. Dies verhindert, dass im Hintergrund laufende Hilfsprogramme und Cloud-Zwischenablage-Funktionen dazu verwendet werden, Inhalte in Prüfungen hinein- oder aus ihnen herauszukopieren. Die private Zwischenablage sollte immer verwendet werden, ausser wenn mit Drittapplikationen in einem verwalteten Benutzerkonto gearbeitet wird.</p>
+          <p><span class="quote">macOS specific settings</span>: Bitte beachten Sie den entsprechenden Abschnitt im <a href="https://safeexambrowser.org/macosx/mac_usermanual_en.html#SecurityPane">macOS-Handbuch</a>.</p>
+          <p><span class="quote">Maximum allowed number of connected displays:</span> SEB versucht, die Anzahl der am Client-Computer angeschlossenen Bildschirme zu kontrollieren, um einen zusätzlichen Schutz gegen Betrug in Prüfungen zu bieten.</p>
+          <ul>
+            <li><span class="quote">Allow only internal displays (laptops)</span>: Verhindert die Verwendung externer Bildschirme (auch bei Desktop-Systemen), sodass nur Laptops zugelassen sind.</li>
+            <li><span class="quote">Ignore errors when validating display configuration</span>: Muss aktiviert werden, wenn SEB innerhalb einer virtuellen Maschine verwendet wird, da die Bildschirmerkennung dann nicht korrekt funktioniert. Diese Option schaltet die Bildschirmerkennung praktisch aus.</li>
+          </ul>
+          <p><span class="quote">Allow access to application log (Win)</span> / Show log button in taskbar: Diese Option zeigt die Ausgabe in die Protokolldateien in Echtzeit in einem Konsolenfenster an. Diese Funktion wurde zu Test- und Debugging-Zwecken hinzugefügt.</p>
+          <p>Selbstverständlich können Sie jederzeit und auch ohne laufenden SEB auf die Protokolldateien zugreifen, und zwar unter</p>
+          <pre><p><span class="path">%LocalAppData%\SafeExamBrowser\Logs\</span><br />üblicherweise:<br /><span class="path">C:\Users\&lt;username&gt;\AppData\Local\SafeExamBrowser\Logs\</span></p></pre>
+          <p>Entsprechend der Architektur von SEB 3 gibt es drei Protokolldateien:</p>
+          <ul>
+            <li>xxx_Client.log: Protokolldatei der eigentlichen SEB-GUI-Applikation (welche Symbolleiste und Aktionsmenü, externe Anwendungen, Browser-Engine usw. verwaltet)</li>
+            <li>xxx_Runtime.log: Protokolldatei der SEB-Runtime (welche SEB Service, Abriegelung/Kioskmodus, Sitzungsverwaltung und Client-Applikation verwaltet)</li>
+            <li>xxx_Browser.log: Protokolldatei der eigentlichen Browser-Engine, die innerhalb der GUI-Applikation verwendet wird (welche Browser-Navigation und -Symbolleiste, URL-Filterung usw. verwaltet)</li>
+          </ul>
+          <p>Protokolldateien werden für jede SEB-Sitzung erstellt und tragen deshalb das Präfix &quot;xxx&quot;, das für eine Datums- und Zeitsignatur steht.</p>
+
+          <h4 class="seb-section-header sebnavbar-link" id="RegistryPane">
+            <a class="anchorjs-link" href="#RegistryPane"></a>Einstellungen im Reiter Registry
+          </h4>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_11_Registry.png" />
+
+          <p>Optionen des mit Ctrl-Alt-Del aufgerufenen Windows-Sicherheits-Bildschirms:</p>
+          <ul class="seblist">
+            <li><strong>Enable Switch User:&nbsp;
+              </strong>Aktiviert die Schaltfläche &quot;Benutzer wechseln&quot; bzw. &quot;Switch User&quot;.<br />
+            </li>
+            <li><strong>Enable Lock this computer:&nbsp;
+              </strong>Aktiviert die Schaltfläche &quot;Computer sperren&quot; bzw. &quot;Lock this computer&quot;.<br />
+            </li>
+            <li><strong>Enable Change a password:
+              </strong>Aktiviert die Schaltfläche &quot;Kennwort ändern...&quot; bzw. &quot;Change a password...&quot;.<br />
+            </li>
+            <li><strong>Enable Start Task Manager: </strong>Aktiviert die Schaltfläche &quot;Task-Manager starten&quot; bzw. &quot;Start Task Manager&quot;.<br />
+              Hinweis: Normalerweise ist es nicht sinnvoll, den Task-Manager innerhalb von SEB (also während einer Online-Prüfung) zuzulassen. Ausserdem wird SEB üblicherweise auf einem neuen Desktop gestartet (siehe Option <span class="quote">CreateNewDesktop</span> im <a href="win_usermanual_de.html#SecurityPane">Reiter Security</a>), was ein allfälliges Task-Manager-Fenster verdecken und unsichtbar machen würde. Falls Sie den Task-Manager in SEB dennoch zulassen möchten, müssen <span class="quote">CreateNewDesktop</span> und <span class="quote">Monitor processes</span> deaktiviert sein. Eine alternative Möglichkeit besteht darin, den Task-Manager als Drittapplikation <span class="codetext">TaskManager,taskmgr.exe;</span> zu den <span class="quote">PermittedApplications</span> hinzuzufügen (siehe unten).<br />
+            </li>
+            <li><strong>Enable Log off:&nbsp;
+              </strong>Aktiviert die Schaltfläche &quot;Abmelden&quot; bzw. &quot;Log off&quot;.<br />
+            </li>
+            <li><strong>Enable Shut down:&nbsp;
+              </strong>Aktiviert die Schaltfläche &quot;Herunterfahren&quot; bzw. &quot;Shutdown&quot; in der rechten unteren Ecke.<br />
+            </li>
+            <li><strong>Set VMware configuration:</strong>&nbsp;Legt fest, ob der Konfigurationswert für VMware Client Shade von SEB gesetzt wird.
+              <ul>
+                <li><strong>Enable VMware Client Shade:&nbsp;</strong>Aktiviert die &quot;Shade&quot;-Leiste am oberen Rand eines allfälligen virtuellen Desktops. Wenn Sie VMware nicht verwenden, hat diese Einstellung keine Wirkung.</li>
+              </ul>
+            </li>
+            <li><strong>Enable Ease of Access:&nbsp;
+              </strong>Aktiviert die Schaltfläche &quot;Erleichterter Zugriff&quot; bzw. &quot;Ease of Access&quot; in der linken unteren Ecke, die Hilfen z.B. für seh- oder hörbehinderte Personen bietet, wie die Bildschirmlupe.<br />
+            </li>
+            <li><strong>Enable network connection selector:&nbsp;
+              </strong>Aktiviert die mit Windows 10 eingeführte Schaltfläche, mit der eine Verbindung zu WLAN-Netzwerken hergestellt werden kann. <br />
+            </li>
+          </ul>
+          <p>Diese Optionen der Windows-Registry legen die Werte fest, die gelten, während SEB läuft. SEB merkt sich die Einstellungen, die vor dem Ausführen von SEB auf dem Prüfungs-Client-Computer aktiv waren, und setzt sie beim regulären Beenden auf die ursprünglichen Werte zurück. Sollte SEB abstürzen oder der Benutzer einen Reset der Maschine erzwingen, während SEB läuft, werden diese Optionen wie folgt auf die ursprünglichen Werte zurückgesetzt:</p>
+          <ul class="seblist">
+            <li>wenn SEB nochmals gestartet und <strong>ordnungsgemäss</strong> beendet wird;</li>
+            <li>oder wenn SEB deinstalliert wird.</li>
+          </ul>
+          <p><span class="red">Es gibt zudem ein Kommandozeilenwerkzeug, mit dem diese Werte zurückgesetzt werden können – für den unwahrscheinlichen Fall, dass der SEB-Windows-Service nicht korrekt funktioniert hat oder beschädigt wurde und nicht mehr ausgeführt werden kann.</span> Dieses Werkzeug finden Sie im Windows-Startmenü oder unter folgendem Verzeichnispfad in Ihrem Programmordner:</p>
+
+          <pre><p class="path">SafeExamBrowser\Reset\<span class="red">SafeExamBrowser.ResetUtility.exe</span></p></pre>
+
+          <p>Sie müssen dieses Werkzeug als Administrator ausführen (Kontextmenü der rechten Maustaste, &quot;<span class="quote">Als Administrator ausführen</span>&quot;). Falls die ursprünglichen Werte der Registry-Einstellungen nicht mehr gefunden werden, werden sie auf die Windows-Standardwerte zurückgesetzt (alle aktiviert). In diesem unwahrscheinlichen Fall müssen Sie zudem <strong>den Kurznamen des Benutzers eingeben, in dessen Konto SEB ausgeführt wurde</strong>, als das Problem auftrat. Wenn Sie SEB in Ihrem Administratorkonto ausgeführt haben, lautet der einzugebende Kurzname üblicherweise nicht &quot;Admin&quot; oder ähnlich. Es ist der Benutzername des Kontos, das die Administratorrolle hat. Der Kurzname entspricht dem <strong>Namen des Benutzerverzeichnisses</strong> (wenn Sie in einem Fenster des Windows-Explorers zu C:\Users\ wechseln, sehen Sie alle Benutzerkontonamen dieses Computers). Enthält Ihr Kurzname Leerzeichen, geben Sie ihn unverändert ein, <strong>ohne Anführungszeichen</strong>.</p>
+
+          <h4 class="seb-section-header sebnavbar-link" id="HookedKeysPane">
+            <a class="anchorjs-link" href="#HookedKeysPane"></a>Einstellungen im Reiter Hooked Keys
+          </h4>
+
+          <img class="img-responsive" src="images/3.2/SEB_Preferences_12_HookedKeys.png" />
+
+          <ul class="seblist">
+            <li><span class="quote">Special Keys</span>: Einstellungen zum Aktivieren oder Blockieren (Abfangen) von Tasten, Tastenkombinationen und Maustasten.</li>
+            <li><span class="quote">Enable Right Mouse</span>: Die rechte Maustaste muss aktiviert sein, damit Benutzer das Kontextmenü für die Rechtschreibprüfung verwenden können.</li>
+            <li><span class="quote">Enable PrintScreen</span>: Steuert PrintScreen und die Bildschirmaufnahme von macOS (aufgerufen mit cmd-3 und cmd-4). Diese Einstellung entspricht Enable screen capture / PrintScreen im Reiter <a href="win_usermanual_de.html#SecurityPane">Security</a>. Haben Benutzer den DropBox-Client installiert und so aktiviert, dass Bildschirmfotos direkt in ihre DropBox hochgeladen werden, wird auch dies unterbunden, wenn PrintScreen deaktiviert ist.</li>
+            <li><span class="quote">Enable Alt-Mousewheel</span>: Das Deaktivieren der Navigation zu zuvor besuchten Seiten (mit Alt-Mausrad bzw. Ctrl-Cursor links auf dem Mac) erhöht die Sicherheit, da es möglich sein könnte, eine Prüfung zu verlassen, indem zu einer externen Startseite zurücknavigiert wird. Diese Einstellung entspricht der Einstellung &quot;<span class="quote">Allow browsing back/forward</span>&quot; im Reiter <a href="win_usermanual_de.html#BrowserPane">Browser</a>.</li>
+            <li><span class="quote">Function Keys</span>: Aktiviert oder blockiert Funktionstasten. Dies hat keine Auswirkung auf die Tastenfolge zum Beenden von SEB. <strong>Je nach Tastatur können einige Funktionstasten nicht blockiert werden.</strong><br />
+          <br />
+            </li>
+          </ul>
+
+        </div>
+        <!-- / Document Section -->
+
+        <!-- Document Section -->
+        <div class="bs-docs-section">
+
+          <h3 class="page-header sebnavbar-link" id="operating_system">
+            <a class="anchorjs-link" href="#operating_system"></a>
+            Betriebssystem
+          </h3>
+
+          <p>SEB für Windows läuft auf 32-Bit- und 64-Bit-PCs mit folgenden Betriebssystemen:</p>
+          <ul>
+            <li>Windows 10 (Version 1803 oder neuer)</li>
+            <li>Windows 11</li>
+          </ul>
+
+        </div>
+        <!-- / Document Section -->
+
+        <!-- Document Section -->
+        <div class="bs-docs-section">
+
+          <h3 class="page-header sebnavbar-link" id="license">
+            <a name="license"></a>
+            Lizenz
+          </h3>
+
+          <p>&copy; 2010-2026 <a href="http://www.ethz.ch" target="_blank">ETH Zürich</a>, <a href="https://ethz.ch/de/die-eth-zuerich/organisation/abteilungen/informatikdienste.html" target="_blank">Informatikdienste</a>. Basierend auf der Originalidee des Safe Exam Browser von Stefan Schneider, Universität Giessen.
+		  <br />
+          </p>
+          <p>Safe Exam Browser wird als Freeware veröffentlicht. Der <a href="https://github.com/SafeExamBrowser/seb-win" target="_blank">Quellcode</a> unterliegt der <strong><a href="http://www.mozilla.org/MPL/MPL-1.1.html">Mozilla Public License Version 1.1</a></strong> (der &quot;Lizenz&quot;); Sie dürfen diese Dateien nur in Übereinstimmung mit der Lizenz verwenden. Eine Kopie der Lizenz erhalten Sie unter <a href="http://www.mozilla.org/MPL/">http://www.mozilla.org/MPL/</a> .</p>
+          <p>Wichtige Teile dieses Projekts wurden im Rahmen des von <a href="http://www.switch.ch/" target="_blank">SWITCH</a>, dem Schweizer Hochschul- und Forschungsnetzwerk, geleiteten Programms &quot;<a href="http://www.switch.ch/aaa/" target="_blank">AAA/SWITCH – e-Infrastructure for e-Science</a>&quot; sowie des von SWITCH koordinierten Kooperationsprojekts &quot;<a href="http://www.switch.ch/uni/projects/learn_infra/" target="_parent">Learning Infrastructure</a>&quot; (Teil des <a href="http://www.crus.ch/homenavigation/home.html?L=2" target="_blank">CRUS</a>-Programms &quot;<a href="http://www.crus.ch/information-programmes/projets-programmes/programme-cus-2013-2016-p-2-information-scientifique-acces-traitement-et-sauvegarde.html?L=1" target="_blank">Information scientifique: accès, traitement et sauvegarde</a>&quot;) durchgeführt und mit Mitteln des <a href="http://www.ethrat.ch/en" target="_blank">ETH-Rats</a> und des <a href="http://www.sbfi.admin.ch/?lang=en">Staatssekretariats für Bildung, Forschung und Innovation</a> (SBFI) unterstützt.</p>
+
+        </div>
+        <!-- / Document Section -->
+
+          <!-- / Content -->
           <p>&nbsp;</p>
         </div>
-        <!-- / Content Column --> 
-        
+        <!-- / Content Column -->
+
       </div>
       <!-- /.row (Content Row)-->
-      
+
       <hr>
-      
+
 <!-- InstanceEndEditable -->
 
       <!-- Footer -->
